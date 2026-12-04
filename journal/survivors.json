@@ -1,1 +1,282 @@
-[]
+[
+  {
+    "id": "bollinger_6a17922f",
+    "name": "Bollinger (period=10, num_std=2.0, mode=reversion)",
+    "family": "bollinger",
+    "params": {
+      "period": 10,
+      "num_std": 2.0,
+      "mode": "reversion"
+    },
+    "origin": "randomized",
+    "verdict": "PASS",
+    "death_reasons": [],
+    "tests_passed_count": 4,
+    "summary": {
+      "mean_return_pct": 56.87,
+      "mean_bh_return_pct": 145.12,
+      "mean_excess_return_pct": -88.25,
+      "mean_cagr_pct": 9.42,
+      "mean_sharpe": 0.655,
+      "mean_bh_sharpe": 0.624,
+      "mean_max_dd_pct": -19.11,
+      "mean_trades": 32.0,
+      "mean_exposure_pct": 17.0,
+      "mean_win_rate_pct": 72.7,
+      "beats_bh_markets": 0
+    },
+    "stress_tests": {
+      "precheck_passed": true,
+      "precheck_reasons": [],
+      "fee_sweep": {
+        "passed": true,
+        "reasons": [],
+        "tiers": [
+          {
+            "fee_bps": 2.0,
+            "mean_return_pct": 56.87,
+            "mean_cagr_pct": 9.42,
+            "mean_sharpe": 0.655,
+            "beats_bh_count": 3
+          },
+          {
+            "fee_bps": 5.0,
+            "mean_return_pct": 53.9,
+            "mean_cagr_pct": 8.99,
+            "mean_sharpe": 0.625,
+            "beats_bh_count": 2
+          },
+          {
+            "fee_bps": 10.0,
+            "mean_return_pct": 49.07,
+            "mean_cagr_pct": 8.28,
+            "mean_sharpe": 0.575,
+            "beats_bh_count": 2
+          },
+          {
+            "fee_bps": 20.0,
+            "mean_return_pct": 39.87,
+            "mean_cagr_pct": 6.87,
+            "mean_sharpe": 0.476,
+            "beats_bh_count": 1
+          }
+        ],
+        "sharpe_retention_10bps": 0.878
+      },
+      "rolling_starts": {
+        "windows_tested": 188,
+        "pct_positive": 100.0,
+        "pct_beat_bh": 52.1,
+        "median_return_pct": 35.72,
+        "worst_return_pct": 9.56,
+        "best_return_pct": 135.09,
+        "passed": true,
+        "reasons": []
+      },
+      "train_vs_unseen": {
+        "train_mean_return_pct": 18.49,
+        "train_mean_sharpe": 0.468,
+        "unseen_mean_return_pct": 31.33,
+        "unseen_mean_sharpe": 0.873,
+        "sharpe_retention": 1.865,
+        "unseen_beats_bh_count": 3,
+        "per_market": {
+          "MSFT": {
+            "train_return_pct": 7.46,
+            "train_sharpe": 0.286,
+            "unseen_return_pct": 28.44,
+            "unseen_bh_return_pct": 8.63,
+            "unseen_sharpe": 1.083,
+            "unseen_bh_sharpe": 0.282,
+            "split_date": "2024-12-03"
+          },
+          "AAPL": {
+            "train_return_pct": 37.36,
+            "train_sharpe": 0.803,
+            "unseen_return_pct": 22.77,
+            "unseen_bh_return_pct": 44.58,
+            "unseen_sharpe": 0.69,
+            "unseen_bh_sharpe": 0.763,
+            "split_date": "2024-12-03"
+          },
+          "NVDA": {
+            "train_return_pct": 20.5,
+            "train_sharpe": 0.385,
+            "unseen_return_pct": 55.26,
+            "unseen_bh_return_pct": 8.86,
+            "unseen_sharpe": 0.776,
+            "unseen_bh_sharpe": 0.318,
+            "split_date": "2024-12-03"
+          },
+          "^GSPC": {
+            "train_return_pct": 8.64,
+            "train_sharpe": 0.398,
+            "unseen_return_pct": 18.84,
+            "unseen_bh_return_pct": 22.51,
+            "unseen_sharpe": 0.943,
+            "unseen_bh_sharpe": 0.679,
+            "split_date": "2024-12-03"
+          }
+        },
+        "passed": true,
+        "reasons": []
+      },
+      "random_baseline": {
+        "trials_per_market": 200,
+        "mean_percentile_rank": 85.1,
+        "beats_median_count": 4,
+        "per_market": {
+          "MSFT": {
+            "strategy_sharpe": 0.637,
+            "random_p50_sharpe": 0.106,
+            "random_p75_sharpe": 0.343,
+            "random_p95_sharpe": 0.688,
+            "percentile_rank": 93.0
+          },
+          "AAPL": {
+            "strategy_sharpe": 0.752,
+            "random_p50_sharpe": 0.307,
+            "random_p75_sharpe": 0.567,
+            "random_p95_sharpe": 0.988,
+            "percentile_rank": 87.0
+          },
+          "NVDA": {
+            "strategy_sharpe": 0.588,
+            "random_p50_sharpe": 0.354,
+            "random_p75_sharpe": 0.625,
+            "random_p95_sharpe": 0.956,
+            "percentile_rank": 71.5
+          },
+          "^GSPC": {
+            "strategy_sharpe": 0.642,
+            "random_p50_sharpe": 0.209,
+            "random_p75_sharpe": 0.43,
+            "random_p95_sharpe": 0.831,
+            "percentile_rank": 89.0
+          }
+        },
+        "passed": true,
+        "reasons": []
+      }
+    },
+    "per_market": {
+      "MSFT": {
+        "total_return_pct": 38.02,
+        "bh_return_pct": 39.45,
+        "excess_return_pct": -1.43,
+        "cagr_pct": 6.81,
+        "bh_cagr_pct": 7.03,
+        "sharpe": 0.637,
+        "bh_sharpe": 0.393,
+        "max_drawdown_pct": -9.36,
+        "bh_max_drawdown_pct": -34.91,
+        "trades": 30,
+        "exposure_pct": 15.7,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 66.7,
+        "profit_factor": 3.1,
+        "avg_hold_days": 6.5,
+        "start_idx": 20,
+        "end_idx": 1253
+      },
+      "AAPL": {
+        "total_return_pct": 68.64,
+        "bh_return_pct": 89.84,
+        "excess_return_pct": -21.2,
+        "cagr_pct": 11.27,
+        "bh_cagr_pct": 14.0,
+        "sharpe": 0.752,
+        "bh_sharpe": 0.619,
+        "max_drawdown_pct": -18.77,
+        "bh_max_drawdown_pct": -33.43,
+        "trades": 37,
+        "exposure_pct": 21.4,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 70.3,
+        "profit_factor": 3.05,
+        "avg_hold_days": 7.1,
+        "start_idx": 20,
+        "end_idx": 1253
+      },
+      "NVDA": {
+        "total_return_pct": 91.72,
+        "bh_return_pct": 397.11,
+        "excess_return_pct": -305.39,
+        "cagr_pct": 14.23,
+        "bh_cagr_pct": 38.78,
+        "sharpe": 0.588,
+        "bh_sharpe": 0.886,
+        "max_drawdown_pct": -39.7,
+        "bh_max_drawdown_pct": -61.67,
+        "trades": 28,
+        "exposure_pct": 15.7,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 75.0,
+        "profit_factor": 2.32,
+        "avg_hold_days": 6.9,
+        "start_idx": 20,
+        "end_idx": 1253
+      },
+      "^GSPC": {
+        "total_return_pct": 29.11,
+        "bh_return_pct": 54.08,
+        "excess_return_pct": -24.98,
+        "cagr_pct": 5.36,
+        "bh_cagr_pct": 9.24,
+        "sharpe": 0.642,
+        "bh_sharpe": 0.598,
+        "max_drawdown_pct": -8.61,
+        "bh_max_drawdown_pct": -25.38,
+        "trades": 33,
+        "exposure_pct": 15.1,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 78.8,
+        "profit_factor": 3.19,
+        "avg_hold_days": 5.6,
+        "start_idx": 20,
+        "end_idx": 1253
+      }
+    },
+    "run_id": "20261204-0800",
+    "evaluated_at_utc": "2026-12-04T07:00:48Z",
+    "evaluated_at_ljubljana": "2026-12-04 08:00 CET",
+    "data_last_date": "2026-12-03",
+    "discovered_at": "2026-12-04 08:00 CET",
+    "discovered_last_date": "2026-12-03",
+    "forward": {
+      "updated_at": "2026-12-03",
+      "mean_forward_return_pct": 0.0,
+      "mean_forward_bh_return_pct": 0.0,
+      "per_market": {
+        "MSFT": {
+          "forward_bars": 0,
+          "forward_return_pct": 0.0,
+          "forward_bh_return_pct": 0.0,
+          "status": "Awaiting new bars after discovery"
+        },
+        "AAPL": {
+          "forward_bars": 0,
+          "forward_return_pct": 0.0,
+          "forward_bh_return_pct": 0.0,
+          "status": "Awaiting new bars after discovery"
+        },
+        "NVDA": {
+          "forward_bars": 0,
+          "forward_return_pct": 0.0,
+          "forward_bh_return_pct": 0.0,
+          "status": "Awaiting new bars after discovery"
+        },
+        "^GSPC": {
+          "forward_bars": 0,
+          "forward_return_pct": 0.0,
+          "forward_bh_return_pct": 0.0,
+          "status": "Awaiting new bars after discovery"
+        }
+      }
+    }
+  }
+]
