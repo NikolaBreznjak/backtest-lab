@@ -248,30 +248,30 @@
     "discovered_at": "2026-12-04 08:00 CET",
     "discovered_last_date": "2026-12-03",
     "forward": {
-      "updated_at": "2026-12-03",
+      "updated_at": "2026-12-04",
       "mean_forward_return_pct": 0.0,
       "mean_forward_bh_return_pct": 0.0,
       "per_market": {
         "MSFT": {
-          "forward_bars": 0,
+          "forward_bars": 1,
           "forward_return_pct": 0.0,
           "forward_bh_return_pct": 0.0,
           "status": "Awaiting new bars after discovery"
         },
         "AAPL": {
-          "forward_bars": 0,
+          "forward_bars": 1,
           "forward_return_pct": 0.0,
           "forward_bh_return_pct": 0.0,
           "status": "Awaiting new bars after discovery"
         },
         "NVDA": {
-          "forward_bars": 0,
+          "forward_bars": 1,
           "forward_return_pct": 0.0,
           "forward_bh_return_pct": 0.0,
           "status": "Awaiting new bars after discovery"
         },
         "^GSPC": {
-          "forward_bars": 0,
+          "forward_bars": 1,
           "forward_return_pct": 0.0,
           "forward_bh_return_pct": 0.0,
           "status": "Awaiting new bars after discovery"

@@ -30605,5 +30605,2653 @@
     "evaluated_at_utc": "2026-12-04T07:00:48Z",
     "evaluated_at_ljubljana": "2026-12-04 08:00 CET",
     "data_last_date": "2026-12-03"
+  },
+  {
+    "id": "sma_cross_582e584f",
+    "name": "SMA Cross (fast=40, slow=70)",
+    "family": "sma_cross",
+    "params": {
+      "fast": 40,
+      "slow": 70
+    },
+    "origin": "randomized",
+    "verdict": "FAIL",
+    "death_reasons": [
+      "Too few trades (mean=8.0 < 10 or min_mkt=6 < 6)",
+      "Beat B&H on only 30.6% rolling starts (need >=50%)",
+      "Unseen OOS weak (return=6.6%, Sharpe=0.23 < 0.60)",
+      "OOS/IS Sharpe retention 0.28 < 0.50",
+      "Unseen beat B&H Sharpe on 1/4 markets (need >=2)",
+      "Beat only 57.0% of same-exposure random entries (need >=75%)",
+      "Beat random median on 2/4 markets (need >=3)"
+    ],
+    "tests_passed_count": 0,
+    "summary": {
+      "mean_return_pct": 126.91,
+      "mean_bh_return_pct": 178.62,
+      "mean_excess_return_pct": -51.71,
+      "mean_cagr_pct": 14.96,
+      "mean_sharpe": 0.629,
+      "mean_bh_sharpe": 0.711,
+      "mean_max_dd_pct": -25.46,
+      "mean_trades": 8.0,
+      "mean_exposure_pct": 63.8,
+      "mean_win_rate_pct": 55.4,
+      "beats_bh_markets": 0
+    },
+    "stress_tests": {
+      "precheck_passed": false,
+      "precheck_reasons": [
+        "Too few trades (mean=8.0 < 10 or min_mkt=6 < 6)"
+      ],
+      "fee_sweep": {
+        "passed": true,
+        "reasons": [],
+        "tiers": [
+          {
+            "fee_bps": 2.0,
+            "mean_return_pct": 126.91,
+            "mean_cagr_pct": 14.96,
+            "mean_sharpe": 0.629,
+            "beats_bh_count": 2
+          },
+          {
+            "fee_bps": 5.0,
+            "mean_return_pct": 125.84,
+            "mean_cagr_pct": 14.85,
+            "mean_sharpe": 0.623,
+            "beats_bh_count": 2
+          },
+          {
+            "fee_bps": 10.0,
+            "mean_return_pct": 124.08,
+            "mean_cagr_pct": 14.66,
+            "mean_sharpe": 0.614,
+            "beats_bh_count": 2
+          },
+          {
+            "fee_bps": 20.0,
+            "mean_return_pct": 120.6,
+            "mean_cagr_pct": 14.27,
+            "mean_sharpe": 0.596,
+            "beats_bh_count": 2
+          }
+        ],
+        "sharpe_retention_10bps": 0.976
+      },
+      "rolling_starts": {
+        "windows_tested": 180,
+        "pct_positive": 73.9,
+        "pct_beat_bh": 30.6,
+        "median_return_pct": 30.12,
+        "worst_return_pct": -26.42,
+        "best_return_pct": 544.97,
+        "passed": false,
+        "reasons": [
+          "Beat B&H on only 30.6% rolling starts (need >=50%)"
+        ]
+      },
+      "train_vs_unseen": {
+        "train_mean_return_pct": 119.25,
+        "train_mean_sharpe": 0.835,
+        "unseen_mean_return_pct": 6.62,
+        "unseen_mean_sharpe": 0.232,
+        "sharpe_retention": 0.278,
+        "unseen_beats_bh_count": 1,
+        "per_market": {
+          "MSFT": {
+            "train_return_pct": 23.57,
+            "train_sharpe": 0.508,
+            "unseen_return_pct": -17.43,
+            "unseen_bh_return_pct": 3.88,
+            "unseen_sharpe": -0.423,
+            "unseen_bh_sharpe": 0.194,
+            "split_date": "2024-12-04"
+          },
+          "AAPL": {
+            "train_return_pct": 21.87,
+            "train_sharpe": 0.52,
+            "unseen_return_pct": 44.21,
+            "unseen_bh_return_pct": 42.35,
+            "unseen_sharpe": 1.031,
+            "unseen_bh_sharpe": 0.756,
+            "split_date": "2024-12-04"
+          },
+          "NVDA": {
+            "train_return_pct": 408.38,
+            "train_sharpe": 1.598,
+            "unseen_return_pct": -5.22,
+            "unseen_bh_return_pct": -2.29,
+            "unseen_sharpe": 0.046,
+            "unseen_bh_sharpe": 0.206,
+            "split_date": "2024-12-04"
+          },
+          "^GSPC": {
+            "train_return_pct": 23.2,
+            "train_sharpe": 0.713,
+            "unseen_return_pct": 4.9,
+            "unseen_bh_return_pct": 20.18,
+            "unseen_sharpe": 0.274,
+            "unseen_bh_sharpe": 0.617,
+            "split_date": "2024-12-04"
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Unseen OOS weak (return=6.6%, Sharpe=0.23 < 0.60)",
+          "OOS/IS Sharpe retention 0.28 < 0.50",
+          "Unseen beat B&H Sharpe on 1/4 markets (need >=2)"
+        ]
+      },
+      "random_baseline": {
+        "trials_per_market": 200,
+        "mean_percentile_rank": 57.0,
+        "beats_median_count": 2,
+        "per_market": {
+          "MSFT": {
+            "strategy_sharpe": 0.117,
+            "random_p50_sharpe": 0.351,
+            "random_p75_sharpe": 0.55,
+            "random_p95_sharpe": 0.82,
+            "percentile_rank": 20.0
+          },
+          "AAPL": {
+            "strategy_sharpe": 0.761,
+            "random_p50_sharpe": 0.591,
+            "random_p75_sharpe": 0.739,
+            "random_p95_sharpe": 1.069,
+            "percentile_rank": 79.5
+          },
+          "NVDA": {
+            "strategy_sharpe": 1.091,
+            "random_p50_sharpe": 0.746,
+            "random_p75_sharpe": 0.93,
+            "random_p95_sharpe": 1.258,
+            "percentile_rank": 88.0
+          },
+          "^GSPC": {
+            "strategy_sharpe": 0.546,
+            "random_p50_sharpe": 0.601,
+            "random_p75_sharpe": 0.762,
+            "random_p95_sharpe": 0.958,
+            "percentile_rank": 40.5
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Beat only 57.0% of same-exposure random entries (need >=75%)",
+          "Beat random median on 2/4 markets (need >=3)"
+        ]
+      }
+    },
+    "per_market": {
+      "MSFT": {
+        "total_return_pct": 2.03,
+        "bh_return_pct": 53.37,
+        "excess_return_pct": -51.34,
+        "cagr_pct": 0.43,
+        "bh_cagr_pct": 9.53,
+        "sharpe": 0.117,
+        "bh_sharpe": 0.458,
+        "max_drawdown_pct": -28.13,
+        "bh_max_drawdown_pct": -34.91,
+        "trades": 10,
+        "exposure_pct": 59.2,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 30.0,
+        "profit_factor": 1.23,
+        "avg_hold_days": 70.0,
+        "start_idx": 70,
+        "end_idx": 1254
+      },
+      "AAPL": {
+        "total_return_pct": 76.79,
+        "bh_return_pct": 117.98,
+        "excess_return_pct": -41.19,
+        "cagr_pct": 12.89,
+        "bh_cagr_pct": 18.04,
+        "sharpe": 0.761,
+        "bh_sharpe": 0.725,
+        "max_drawdown_pct": -21.27,
+        "bh_max_drawdown_pct": -33.43,
+        "trades": 6,
+        "exposure_pct": 59.3,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 66.7,
+        "profit_factor": 4.08,
+        "avg_hold_days": 116.8,
+        "start_idx": 70,
+        "end_idx": 1254
+      },
+      "NVDA": {
+        "total_return_pct": 398.69,
+        "bh_return_pct": 475.27,
+        "excess_return_pct": -76.57,
+        "cagr_pct": 40.78,
+        "bh_cagr_pct": 45.12,
+        "sharpe": 1.091,
+        "bh_sharpe": 0.949,
+        "max_drawdown_pct": -35.66,
+        "bh_max_drawdown_pct": -60.82,
+        "trades": 8,
+        "exposure_pct": 65.8,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 50.0,
+        "profit_factor": 6.7,
+        "avg_hold_days": 97.4,
+        "start_idx": 70,
+        "end_idx": 1254
+      },
+      "^GSPC": {
+        "total_return_pct": 30.12,
+        "bh_return_pct": 67.87,
+        "excess_return_pct": -37.75,
+        "cagr_pct": 5.76,
+        "bh_cagr_pct": 11.66,
+        "sharpe": 0.546,
+        "bh_sharpe": 0.711,
+        "max_drawdown_pct": -16.8,
+        "bh_max_drawdown_pct": -22.77,
+        "trades": 8,
+        "exposure_pct": 71.0,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 75.0,
+        "profit_factor": 2.54,
+        "avg_hold_days": 105.1,
+        "start_idx": 70,
+        "end_idx": 1254
+      }
+    },
+    "run_id": "20261205-0806",
+    "evaluated_at_utc": "2026-12-05T07:06:28Z",
+    "evaluated_at_ljubljana": "2026-12-05 08:06 CET",
+    "data_last_date": "2026-12-04"
+  },
+  {
+    "id": "turn_of_month_fa5aed22",
+    "name": "Turn-of-Month (days_before_eom=4, days_into_bom=4)",
+    "family": "turn_of_month",
+    "params": {
+      "days_before_eom": 4,
+      "days_into_bom": 4
+    },
+    "origin": "randomized",
+    "verdict": "FAIL",
+    "death_reasons": [
+      "At 2 bps, beat B&H on only 0/4 markets (need >=2)",
+      "At 10 bps, CAGR=-3.5%, Sharpe=-0.09, retention=-3.07",
+      "At 20 bps, mean return -25.2% <= 0%",
+      "Only 33.0% rolling starts positive (need >=65%)",
+      "Beat B&H on only 9.0% rolling starts (need >=50%)",
+      "Unseen OOS weak (return=-14.0%, Sharpe=-0.34 < 0.60)",
+      "OOS/IS Sharpe retention -1.50 < 0.50",
+      "Unseen beat B&H Sharpe on 1/4 markets (need >=2)",
+      "Beat only 24.2% of same-exposure random entries (need >=75%)",
+      "Beat random median on 0/4 markets (need >=3)"
+    ],
+    "tests_passed_count": 0,
+    "summary": {
+      "mean_return_pct": -7.13,
+      "mean_bh_return_pct": 133.44,
+      "mean_excess_return_pct": -140.57,
+      "mean_cagr_pct": -1.61,
+      "mean_sharpe": 0.029,
+      "mean_bh_sharpe": 0.604,
+      "mean_max_dd_pct": -35.62,
+      "mean_trades": 60.0,
+      "mean_exposure_pct": 32.2,
+      "mean_win_rate_pct": 55.0,
+      "beats_bh_markets": 0
+    },
+    "stress_tests": {
+      "precheck_passed": true,
+      "precheck_reasons": [],
+      "fee_sweep": {
+        "passed": false,
+        "reasons": [
+          "At 2 bps, beat B&H on only 0/4 markets (need >=2)",
+          "At 10 bps, CAGR=-3.5%, Sharpe=-0.09, retention=-3.07",
+          "At 20 bps, mean return -25.2% <= 0%"
+        ],
+        "tiers": [
+          {
+            "fee_bps": 2.0,
+            "mean_return_pct": -7.13,
+            "mean_cagr_pct": -1.61,
+            "mean_sharpe": 0.029,
+            "beats_bh_count": 0
+          },
+          {
+            "fee_bps": 5.0,
+            "mean_return_pct": -10.41,
+            "mean_cagr_pct": -2.33,
+            "mean_sharpe": -0.015,
+            "beats_bh_count": 0
+          },
+          {
+            "fee_bps": 10.0,
+            "mean_return_pct": -15.63,
+            "mean_cagr_pct": -3.52,
+            "mean_sharpe": -0.089,
+            "beats_bh_count": 0
+          },
+          {
+            "fee_bps": 20.0,
+            "mean_return_pct": -25.17,
+            "mean_cagr_pct": -5.86,
+            "mean_sharpe": -0.237,
+            "beats_bh_count": 0
+          }
+        ],
+        "sharpe_retention_10bps": -3.069
+      },
+      "rolling_starts": {
+        "windows_tested": 188,
+        "pct_positive": 33.0,
+        "pct_beat_bh": 9.0,
+        "median_return_pct": -6.36,
+        "worst_return_pct": -44.74,
+        "best_return_pct": 28.63,
+        "passed": false,
+        "reasons": [
+          "Only 33.0% rolling starts positive (need >=65%)",
+          "Beat B&H on only 9.0% rolling starts (need >=50%)"
+        ]
+      },
+      "train_vs_unseen": {
+        "train_mean_return_pct": 7.64,
+        "train_mean_sharpe": 0.226,
+        "unseen_mean_return_pct": -13.96,
+        "unseen_mean_sharpe": -0.34,
+        "sharpe_retention": -1.499,
+        "unseen_beats_bh_count": 1,
+        "per_market": {
+          "MSFT": {
+            "train_return_pct": -2.34,
+            "train_sharpe": 0.031,
+            "unseen_return_pct": 5.79,
+            "unseen_bh_return_pct": 3.88,
+            "unseen_sharpe": 0.237,
+            "unseen_bh_sharpe": 0.194,
+            "split_date": "2024-12-04"
+          },
+          "AAPL": {
+            "train_return_pct": 5.33,
+            "train_sharpe": 0.189,
+            "unseen_return_pct": -15.74,
+            "unseen_bh_return_pct": 42.35,
+            "unseen_sharpe": -0.394,
+            "unseen_bh_sharpe": 0.756,
+            "split_date": "2024-12-04"
+          },
+          "NVDA": {
+            "train_return_pct": 18.53,
+            "train_sharpe": 0.344,
+            "unseen_return_pct": -37.39,
+            "unseen_bh_return_pct": -2.29,
+            "unseen_sharpe": -0.785,
+            "unseen_bh_sharpe": 0.206,
+            "split_date": "2024-12-04"
+          },
+          "^GSPC": {
+            "train_return_pct": 9.04,
+            "train_sharpe": 0.342,
+            "unseen_return_pct": -8.51,
+            "unseen_bh_return_pct": 20.18,
+            "unseen_sharpe": -0.416,
+            "unseen_bh_sharpe": 0.617,
+            "split_date": "2024-12-04"
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Unseen OOS weak (return=-14.0%, Sharpe=-0.34 < 0.60)",
+          "OOS/IS Sharpe retention -1.50 < 0.50",
+          "Unseen beat B&H Sharpe on 1/4 markets (need >=2)"
+        ]
+      },
+      "random_baseline": {
+        "trials_per_market": 200,
+        "mean_percentile_rank": 24.2,
+        "beats_median_count": 0,
+        "per_market": {
+          "MSFT": {
+            "strategy_sharpe": 0.146,
+            "random_p50_sharpe": 0.149,
+            "random_p75_sharpe": 0.358,
+            "random_p95_sharpe": 0.656,
+            "percentile_rank": 49.5
+          },
+          "AAPL": {
+            "strategy_sharpe": -0.04,
+            "random_p50_sharpe": 0.332,
+            "random_p75_sharpe": 0.529,
+            "random_p95_sharpe": 0.908,
+            "percentile_rank": 16.5
+          },
+          "NVDA": {
+            "strategy_sharpe": -0.048,
+            "random_p50_sharpe": 0.494,
+            "random_p75_sharpe": 0.721,
+            "random_p95_sharpe": 1.076,
+            "percentile_rank": 4.5
+          },
+          "^GSPC": {
+            "strategy_sharpe": 0.06,
+            "random_p50_sharpe": 0.292,
+            "random_p75_sharpe": 0.515,
+            "random_p95_sharpe": 0.911,
+            "percentile_rank": 26.5
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Beat only 24.2% of same-exposure random entries (need >=75%)",
+          "Beat random median on 0/4 markets (need >=3)"
+        ]
+      }
+    },
+    "per_market": {
+      "MSFT": {
+        "total_return_pct": 4.97,
+        "bh_return_pct": 34.34,
+        "excess_return_pct": -29.38,
+        "cagr_pct": 0.99,
+        "bh_cagr_pct": 6.21,
+        "sharpe": 0.146,
+        "bh_sharpe": 0.366,
+        "max_drawdown_pct": -35.38,
+        "bh_max_drawdown_pct": -34.91,
+        "trades": 60,
+        "exposure_pct": 32.2,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 50.0,
+        "profit_factor": 1.14,
+        "avg_hold_days": 6.6,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "AAPL": {
+        "total_return_pct": -10.73,
+        "bh_return_pct": 89.31,
+        "excess_return_pct": -100.04,
+        "cagr_pct": -2.29,
+        "bh_cagr_pct": 13.92,
+        "sharpe": -0.04,
+        "bh_sharpe": 0.617,
+        "max_drawdown_pct": -38.72,
+        "bh_max_drawdown_pct": -33.43,
+        "trades": 60,
+        "exposure_pct": 32.2,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 51.7,
+        "profit_factor": 0.98,
+        "avg_hold_days": 6.6,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "NVDA": {
+        "total_return_pct": -23.2,
+        "bh_return_pct": 358.28,
+        "excess_return_pct": -381.48,
+        "cagr_pct": -5.25,
+        "bh_cagr_pct": 36.46,
+        "sharpe": -0.048,
+        "bh_sharpe": 0.854,
+        "max_drawdown_pct": -47.64,
+        "bh_max_drawdown_pct": -61.67,
+        "trades": 60,
+        "exposure_pct": 32.2,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 58.3,
+        "profit_factor": 0.96,
+        "avg_hold_days": 6.6,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "^GSPC": {
+        "total_return_pct": 0.45,
+        "bh_return_pct": 51.82,
+        "excess_return_pct": -51.37,
+        "cagr_pct": 0.09,
+        "bh_cagr_pct": 8.9,
+        "sharpe": 0.06,
+        "bh_sharpe": 0.58,
+        "max_drawdown_pct": -20.73,
+        "bh_max_drawdown_pct": -25.38,
+        "trades": 60,
+        "exposure_pct": 32.2,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 60.0,
+        "profit_factor": 1.05,
+        "avg_hold_days": 6.6,
+        "start_idx": 20,
+        "end_idx": 1254
+      }
+    },
+    "run_id": "20261205-0806",
+    "evaluated_at_utc": "2026-12-05T07:06:28Z",
+    "evaluated_at_ljubljana": "2026-12-05 08:06 CET",
+    "data_last_date": "2026-12-04"
+  },
+  {
+    "id": "bollinger_a2b0953c",
+    "name": "Bollinger (period=15, num_std=1.75, mode=breakout)",
+    "family": "bollinger",
+    "params": {
+      "period": 15,
+      "num_std": 1.75,
+      "mode": "breakout"
+    },
+    "origin": "randomized",
+    "verdict": "FAIL",
+    "death_reasons": [
+      "At 2 bps, beat B&H on only 1/4 markets (need >=2)",
+      "At 10 bps, CAGR=7.4%, Sharpe=0.44, retention=0.84",
+      "Beat B&H on only 18.6% rolling starts (need >=50%)",
+      "Unseen OOS weak (return=4.2%, Sharpe=0.28 < 0.60)",
+      "OOS/IS Sharpe retention 0.45 < 0.50",
+      "Unseen beat B&H Sharpe on 1/4 markets (need >=2)",
+      "Beat only 64.0% of same-exposure random entries (need >=75%)"
+    ],
+    "tests_passed_count": 0,
+    "summary": {
+      "mean_return_pct": 56.59,
+      "mean_bh_return_pct": 133.44,
+      "mean_excess_return_pct": -76.84,
+      "mean_cagr_pct": 8.54,
+      "mean_sharpe": 0.52,
+      "mean_bh_sharpe": 0.604,
+      "mean_max_dd_pct": -19.92,
+      "mean_trades": 33.2,
+      "mean_exposure_pct": 38.3,
+      "mean_win_rate_pct": 44.3,
+      "beats_bh_markets": 0
+    },
+    "stress_tests": {
+      "precheck_passed": true,
+      "precheck_reasons": [],
+      "fee_sweep": {
+        "passed": false,
+        "reasons": [
+          "At 2 bps, beat B&H on only 1/4 markets (need >=2)",
+          "At 10 bps, CAGR=7.4%, Sharpe=0.44, retention=0.84"
+        ],
+        "tiers": [
+          {
+            "fee_bps": 2.0,
+            "mean_return_pct": 56.59,
+            "mean_cagr_pct": 8.54,
+            "mean_sharpe": 0.52,
+            "beats_bh_count": 1
+          },
+          {
+            "fee_bps": 5.0,
+            "mean_return_pct": 53.48,
+            "mean_cagr_pct": 8.1,
+            "mean_sharpe": 0.489,
+            "beats_bh_count": 1
+          },
+          {
+            "fee_bps": 10.0,
+            "mean_return_pct": 48.45,
+            "mean_cagr_pct": 7.37,
+            "mean_sharpe": 0.439,
+            "beats_bh_count": 1
+          },
+          {
+            "fee_bps": 20.0,
+            "mean_return_pct": 38.84,
+            "mean_cagr_pct": 5.92,
+            "mean_sharpe": 0.337,
+            "beats_bh_count": 0
+          }
+        ],
+        "sharpe_retention_10bps": 0.844
+      },
+      "rolling_starts": {
+        "windows_tested": 188,
+        "pct_positive": 90.4,
+        "pct_beat_bh": 18.6,
+        "median_return_pct": 14.7,
+        "worst_return_pct": -21.47,
+        "best_return_pct": 235.22,
+        "passed": false,
+        "reasons": [
+          "Beat B&H on only 18.6% rolling starts (need >=50%)"
+        ]
+      },
+      "train_vs_unseen": {
+        "train_mean_return_pct": 53.52,
+        "train_mean_sharpe": 0.615,
+        "unseen_mean_return_pct": 4.24,
+        "unseen_mean_sharpe": 0.275,
+        "sharpe_retention": 0.447,
+        "unseen_beats_bh_count": 1,
+        "per_market": {
+          "MSFT": {
+            "train_return_pct": -6.67,
+            "train_sharpe": -0.106,
+            "unseen_return_pct": 6.83,
+            "unseen_bh_return_pct": 3.88,
+            "unseen_sharpe": 0.296,
+            "unseen_bh_sharpe": 0.194,
+            "split_date": "2024-12-04"
+          },
+          "AAPL": {
+            "train_return_pct": 44.12,
+            "train_sharpe": 0.966,
+            "unseen_return_pct": 12.01,
+            "unseen_bh_return_pct": 42.35,
+            "unseen_sharpe": 0.459,
+            "unseen_bh_sharpe": 0.756,
+            "split_date": "2024-12-04"
+          },
+          "NVDA": {
+            "train_return_pct": 164.88,
+            "train_sharpe": 1.116,
+            "unseen_return_pct": -7.71,
+            "unseen_bh_return_pct": -2.29,
+            "unseen_sharpe": -0.12,
+            "unseen_bh_sharpe": 0.206,
+            "split_date": "2024-12-04"
+          },
+          "^GSPC": {
+            "train_return_pct": 11.74,
+            "train_sharpe": 0.485,
+            "unseen_return_pct": 5.83,
+            "unseen_bh_return_pct": 20.18,
+            "unseen_sharpe": 0.466,
+            "unseen_bh_sharpe": 0.617,
+            "split_date": "2024-12-04"
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Unseen OOS weak (return=4.2%, Sharpe=0.28 < 0.60)",
+          "OOS/IS Sharpe retention 0.45 < 0.50",
+          "Unseen beat B&H Sharpe on 1/4 markets (need >=2)"
+        ]
+      },
+      "random_baseline": {
+        "trials_per_market": 200,
+        "mean_percentile_rank": 64.0,
+        "beats_median_count": 3,
+        "per_market": {
+          "MSFT": {
+            "strategy_sharpe": 0.09,
+            "random_p50_sharpe": 0.253,
+            "random_p75_sharpe": 0.488,
+            "random_p95_sharpe": 0.806,
+            "percentile_rank": 32.0
+          },
+          "AAPL": {
+            "strategy_sharpe": 0.761,
+            "random_p50_sharpe": 0.373,
+            "random_p75_sharpe": 0.589,
+            "random_p95_sharpe": 0.938,
+            "percentile_rank": 89.5
+          },
+          "NVDA": {
+            "strategy_sharpe": 0.756,
+            "random_p50_sharpe": 0.575,
+            "random_p75_sharpe": 0.808,
+            "random_p95_sharpe": 1.244,
+            "percentile_rank": 73.0
+          },
+          "^GSPC": {
+            "strategy_sharpe": 0.474,
+            "random_p50_sharpe": 0.399,
+            "random_p75_sharpe": 0.599,
+            "random_p95_sharpe": 0.86,
+            "percentile_rank": 61.5
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Beat only 64.0% of same-exposure random entries (need >=75%)"
+        ]
+      }
+    },
+    "per_market": {
+      "MSFT": {
+        "total_return_pct": 1.29,
+        "bh_return_pct": 34.34,
+        "excess_return_pct": -33.05,
+        "cagr_pct": 0.26,
+        "bh_cagr_pct": 6.21,
+        "sharpe": 0.09,
+        "bh_sharpe": 0.366,
+        "max_drawdown_pct": -20.27,
+        "bh_max_drawdown_pct": -34.91,
+        "trades": 32,
+        "exposure_pct": 34.0,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 37.5,
+        "profit_factor": 1.1,
+        "avg_hold_days": 13.1,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "AAPL": {
+        "total_return_pct": 62.38,
+        "bh_return_pct": 89.31,
+        "excess_return_pct": -26.92,
+        "cagr_pct": 10.41,
+        "bh_cagr_pct": 13.92,
+        "sharpe": 0.761,
+        "bh_sharpe": 0.617,
+        "max_drawdown_pct": -20.85,
+        "bh_max_drawdown_pct": -33.43,
+        "trades": 33,
+        "exposure_pct": 39.3,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 48.5,
+        "profit_factor": 2.14,
+        "avg_hold_days": 14.7,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "NVDA": {
+        "total_return_pct": 144.45,
+        "bh_return_pct": 358.28,
+        "excess_return_pct": -213.84,
+        "cagr_pct": 20.03,
+        "bh_cagr_pct": 36.46,
+        "sharpe": 0.756,
+        "bh_sharpe": 0.854,
+        "max_drawdown_pct": -30.65,
+        "bh_max_drawdown_pct": -61.67,
+        "trades": 34,
+        "exposure_pct": 40.3,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 41.2,
+        "profit_factor": 2.09,
+        "avg_hold_days": 14.6,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "^GSPC": {
+        "total_return_pct": 18.26,
+        "bh_return_pct": 51.82,
+        "excess_return_pct": -33.56,
+        "cagr_pct": 3.48,
+        "bh_cagr_pct": 8.9,
+        "sharpe": 0.474,
+        "bh_sharpe": 0.58,
+        "max_drawdown_pct": -7.91,
+        "bh_max_drawdown_pct": -25.38,
+        "trades": 34,
+        "exposure_pct": 39.5,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 50.0,
+        "profit_factor": 1.66,
+        "avg_hold_days": 14.4,
+        "start_idx": 20,
+        "end_idx": 1254
+      }
+    },
+    "run_id": "20261205-0806",
+    "evaluated_at_utc": "2026-12-05T07:06:28Z",
+    "evaluated_at_ljubljana": "2026-12-05 08:06 CET",
+    "data_last_date": "2026-12-04"
+  },
+  {
+    "id": "stochastic_44ffe002",
+    "name": "Stochastic (k_period=10, d_period=3, oversold=15, overbought=75)",
+    "family": "stochastic",
+    "params": {
+      "k_period": 10,
+      "d_period": 3,
+      "oversold": 15,
+      "overbought": 75
+    },
+    "origin": "randomized",
+    "verdict": "FAIL",
+    "death_reasons": [
+      "At 10 bps, CAGR=4.0%, Sharpe=0.45, retention=0.91",
+      "Beat B&H on only 38.3% rolling starts (need >=50%)",
+      "Unseen OOS weak (return=7.6%, Sharpe=0.37 < 0.60)",
+      "Unseen beat B&H Sharpe on 1/4 markets (need >=2)",
+      "Beat only 68.4% of same-exposure random entries (need >=75%)"
+    ],
+    "tests_passed_count": 0,
+    "summary": {
+      "mean_return_pct": 27.62,
+      "mean_bh_return_pct": 133.44,
+      "mean_excess_return_pct": -105.81,
+      "mean_cagr_pct": 4.55,
+      "mean_sharpe": 0.494,
+      "mean_bh_sharpe": 0.604,
+      "mean_max_dd_pct": -18.11,
+      "mean_trades": 17.0,
+      "mean_exposure_pct": 13.7,
+      "mean_win_rate_pct": 77.1,
+      "beats_bh_markets": 0
+    },
+    "stress_tests": {
+      "precheck_passed": true,
+      "precheck_reasons": [],
+      "fee_sweep": {
+        "passed": false,
+        "reasons": [
+          "At 10 bps, CAGR=4.0%, Sharpe=0.45, retention=0.91"
+        ],
+        "tiers": [
+          {
+            "fee_bps": 2.0,
+            "mean_return_pct": 27.62,
+            "mean_cagr_pct": 4.55,
+            "mean_sharpe": 0.494,
+            "beats_bh_count": 2
+          },
+          {
+            "fee_bps": 5.0,
+            "mean_return_pct": 26.29,
+            "mean_cagr_pct": 4.33,
+            "mean_sharpe": 0.477,
+            "beats_bh_count": 2
+          },
+          {
+            "fee_bps": 10.0,
+            "mean_return_pct": 24.11,
+            "mean_cagr_pct": 3.97,
+            "mean_sharpe": 0.449,
+            "beats_bh_count": 2
+          },
+          {
+            "fee_bps": 20.0,
+            "mean_return_pct": 19.87,
+            "mean_cagr_pct": 3.25,
+            "mean_sharpe": 0.391,
+            "beats_bh_count": 1
+          }
+        ],
+        "sharpe_retention_10bps": 0.909
+      },
+      "rolling_starts": {
+        "windows_tested": 188,
+        "pct_positive": 83.5,
+        "pct_beat_bh": 38.3,
+        "median_return_pct": 8.38,
+        "worst_return_pct": -17.47,
+        "best_return_pct": 81.83,
+        "passed": false,
+        "reasons": [
+          "Beat B&H on only 38.3% rolling starts (need >=50%)"
+        ]
+      },
+      "train_vs_unseen": {
+        "train_mean_return_pct": 17.04,
+        "train_mean_sharpe": 0.595,
+        "unseen_mean_return_pct": 7.62,
+        "unseen_mean_sharpe": 0.374,
+        "sharpe_retention": 0.628,
+        "unseen_beats_bh_count": 1,
+        "per_market": {
+          "MSFT": {
+            "train_return_pct": 20.91,
+            "train_sharpe": 0.606,
+            "unseen_return_pct": -3.38,
+            "unseen_bh_return_pct": 3.88,
+            "unseen_sharpe": -0.077,
+            "unseen_bh_sharpe": 0.194,
+            "split_date": "2024-12-04"
+          },
+          "AAPL": {
+            "train_return_pct": 30.86,
+            "train_sharpe": 0.885,
+            "unseen_return_pct": 38.95,
+            "unseen_bh_return_pct": 42.35,
+            "unseen_sharpe": 1.017,
+            "unseen_bh_sharpe": 0.756,
+            "split_date": "2024-12-04"
+          },
+          "NVDA": {
+            "train_return_pct": -2.95,
+            "train_sharpe": 0.079,
+            "unseen_return_pct": -6.89,
+            "unseen_bh_return_pct": -2.29,
+            "unseen_sharpe": 0.021,
+            "unseen_bh_sharpe": 0.206,
+            "split_date": "2024-12-04"
+          },
+          "^GSPC": {
+            "train_return_pct": 19.34,
+            "train_sharpe": 0.811,
+            "unseen_return_pct": 1.78,
+            "unseen_bh_return_pct": 20.18,
+            "unseen_sharpe": 0.535,
+            "unseen_bh_sharpe": 0.617,
+            "split_date": "2024-12-04"
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Unseen OOS weak (return=7.6%, Sharpe=0.37 < 0.60)",
+          "Unseen beat B&H Sharpe on 1/4 markets (need >=2)"
+        ]
+      },
+      "random_baseline": {
+        "trials_per_market": 200,
+        "mean_percentile_rank": 68.4,
+        "beats_median_count": 3,
+        "per_market": {
+          "MSFT": {
+            "strategy_sharpe": 0.323,
+            "random_p50_sharpe": 0.155,
+            "random_p75_sharpe": 0.402,
+            "random_p95_sharpe": 0.788,
+            "percentile_rank": 65.0
+          },
+          "AAPL": {
+            "strategy_sharpe": 0.929,
+            "random_p50_sharpe": 0.202,
+            "random_p75_sharpe": 0.487,
+            "random_p95_sharpe": 0.905,
+            "percentile_rank": 96.0
+          },
+          "NVDA": {
+            "strategy_sharpe": 0.051,
+            "random_p50_sharpe": 0.296,
+            "random_p75_sharpe": 0.544,
+            "random_p95_sharpe": 0.923,
+            "percentile_rank": 22.0
+          },
+          "^GSPC": {
+            "strategy_sharpe": 0.675,
+            "random_p50_sharpe": 0.193,
+            "random_p75_sharpe": 0.401,
+            "random_p95_sharpe": 0.893,
+            "percentile_rank": 90.5
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Beat only 68.4% of same-exposure random entries (need >=75%)"
+        ]
+      }
+    },
+    "per_market": {
+      "MSFT": {
+        "total_return_pct": 16.82,
+        "bh_return_pct": 34.34,
+        "excess_return_pct": -17.52,
+        "cagr_pct": 3.23,
+        "bh_cagr_pct": 6.21,
+        "sharpe": 0.323,
+        "bh_sharpe": 0.366,
+        "max_drawdown_pct": -13.99,
+        "bh_max_drawdown_pct": -34.91,
+        "trades": 21,
+        "exposure_pct": 18.5,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 66.7,
+        "profit_factor": 1.86,
+        "avg_hold_days": 10.8,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "AAPL": {
+        "total_return_pct": 81.83,
+        "bh_return_pct": 89.31,
+        "excess_return_pct": -7.47,
+        "cagr_pct": 12.99,
+        "bh_cagr_pct": 13.92,
+        "sharpe": 0.929,
+        "bh_sharpe": 0.617,
+        "max_drawdown_pct": -8.05,
+        "bh_max_drawdown_pct": -33.43,
+        "trades": 20,
+        "exposure_pct": 14.6,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 85.0,
+        "profit_factor": 15.17,
+        "avg_hold_days": 9.0,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "NVDA": {
+        "total_return_pct": -9.64,
+        "bh_return_pct": 358.28,
+        "excess_return_pct": -367.93,
+        "cagr_pct": -2.05,
+        "bh_cagr_pct": 36.46,
+        "sharpe": 0.051,
+        "bh_sharpe": 0.854,
+        "max_drawdown_pct": -43.45,
+        "bh_max_drawdown_pct": -61.67,
+        "trades": 15,
+        "exposure_pct": 13.8,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 73.3,
+        "profit_factor": 1.04,
+        "avg_hold_days": 11.3,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "^GSPC": {
+        "total_return_pct": 21.47,
+        "bh_return_pct": 51.82,
+        "excess_return_pct": -30.34,
+        "cagr_pct": 4.05,
+        "bh_cagr_pct": 8.9,
+        "sharpe": 0.675,
+        "bh_sharpe": 0.58,
+        "max_drawdown_pct": -6.93,
+        "bh_max_drawdown_pct": -25.38,
+        "trades": 12,
+        "exposure_pct": 7.7,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 83.3,
+        "profit_factor": 6.88,
+        "avg_hold_days": 7.9,
+        "start_idx": 20,
+        "end_idx": 1254
+      }
+    },
+    "run_id": "20261205-0806",
+    "evaluated_at_utc": "2026-12-05T07:06:28Z",
+    "evaluated_at_ljubljana": "2026-12-05 08:06 CET",
+    "data_last_date": "2026-12-04"
+  },
+  {
+    "id": "cci_210e7070",
+    "name": "CCI (period=14, entry_level=75, exit_level=0, mode=trend)",
+    "family": "cci",
+    "params": {
+      "period": 14,
+      "entry_level": 75,
+      "exit_level": 0,
+      "mode": "trend"
+    },
+    "origin": "randomized",
+    "verdict": "FAIL",
+    "death_reasons": [
+      "At 2 bps, beat B&H on only 0/4 markets (need >=2)",
+      "At 10 bps, CAGR=5.8%, Sharpe=0.33, retention=0.76",
+      "Beat B&H on only 5.3% rolling starts (need >=50%)",
+      "Unseen OOS weak (return=-6.8%, Sharpe=-0.05 < 0.60)",
+      "OOS/IS Sharpe retention -0.07 < 0.50",
+      "Unseen beat B&H Sharpe on 0/4 markets (need >=2)",
+      "Beat only 54.8% of same-exposure random entries (need >=75%)"
+    ],
+    "tests_passed_count": 0,
+    "summary": {
+      "mean_return_pct": 50.97,
+      "mean_bh_return_pct": 133.44,
+      "mean_excess_return_pct": -82.47,
+      "mean_cagr_pct": 7.53,
+      "mean_sharpe": 0.438,
+      "mean_bh_sharpe": 0.604,
+      "mean_max_dd_pct": -31.25,
+      "mean_trades": 49.5,
+      "mean_exposure_pct": 48.4,
+      "mean_win_rate_pct": 40.4,
+      "beats_bh_markets": 0
+    },
+    "stress_tests": {
+      "precheck_passed": true,
+      "precheck_reasons": [],
+      "fee_sweep": {
+        "passed": false,
+        "reasons": [
+          "At 2 bps, beat B&H on only 0/4 markets (need >=2)",
+          "At 10 bps, CAGR=5.8%, Sharpe=0.33, retention=0.76"
+        ],
+        "tiers": [
+          {
+            "fee_bps": 2.0,
+            "mean_return_pct": 50.97,
+            "mean_cagr_pct": 7.53,
+            "mean_sharpe": 0.438,
+            "beats_bh_count": 0
+          },
+          {
+            "fee_bps": 5.0,
+            "mean_return_pct": 46.57,
+            "mean_cagr_pct": 6.88,
+            "mean_sharpe": 0.398,
+            "beats_bh_count": 0
+          },
+          {
+            "fee_bps": 10.0,
+            "mean_return_pct": 39.53,
+            "mean_cagr_pct": 5.8,
+            "mean_sharpe": 0.333,
+            "beats_bh_count": 0
+          },
+          {
+            "fee_bps": 20.0,
+            "mean_return_pct": 26.44,
+            "mean_cagr_pct": 3.69,
+            "mean_sharpe": 0.2,
+            "beats_bh_count": 0
+          }
+        ],
+        "sharpe_retention_10bps": 0.76
+      },
+      "rolling_starts": {
+        "windows_tested": 188,
+        "pct_positive": 76.6,
+        "pct_beat_bh": 5.3,
+        "median_return_pct": 15.64,
+        "worst_return_pct": -32.04,
+        "best_return_pct": 219.04,
+        "passed": false,
+        "reasons": [
+          "Beat B&H on only 5.3% rolling starts (need >=50%)"
+        ]
+      },
+      "train_vs_unseen": {
+        "train_mean_return_pct": 71.14,
+        "train_mean_sharpe": 0.693,
+        "unseen_mean_return_pct": -6.77,
+        "unseen_mean_sharpe": -0.049,
+        "sharpe_retention": -0.071,
+        "unseen_beats_bh_count": 0,
+        "per_market": {
+          "MSFT": {
+            "train_return_pct": -13.09,
+            "train_sharpe": -0.189,
+            "unseen_return_pct": -0.99,
+            "unseen_bh_return_pct": 3.88,
+            "unseen_sharpe": 0.07,
+            "unseen_bh_sharpe": 0.194,
+            "split_date": "2024-12-04"
+          },
+          "AAPL": {
+            "train_return_pct": 51.3,
+            "train_sharpe": 0.938,
+            "unseen_return_pct": -3.63,
+            "unseen_bh_return_pct": 42.35,
+            "unseen_sharpe": -0.013,
+            "unseen_bh_sharpe": 0.756,
+            "split_date": "2024-12-04"
+          },
+          "NVDA": {
+            "train_return_pct": 225.42,
+            "train_sharpe": 1.264,
+            "unseen_return_pct": -24.58,
+            "unseen_bh_return_pct": -2.29,
+            "unseen_sharpe": -0.426,
+            "unseen_bh_sharpe": 0.206,
+            "split_date": "2024-12-04"
+          },
+          "^GSPC": {
+            "train_return_pct": 20.93,
+            "train_sharpe": 0.759,
+            "unseen_return_pct": 2.11,
+            "unseen_bh_return_pct": 20.18,
+            "unseen_sharpe": 0.173,
+            "unseen_bh_sharpe": 0.617,
+            "split_date": "2024-12-04"
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Unseen OOS weak (return=-6.8%, Sharpe=-0.05 < 0.60)",
+          "OOS/IS Sharpe retention -0.07 < 0.50",
+          "Unseen beat B&H Sharpe on 0/4 markets (need >=2)"
+        ]
+      },
+      "random_baseline": {
+        "trials_per_market": 200,
+        "mean_percentile_rank": 54.8,
+        "beats_median_count": 3,
+        "per_market": {
+          "MSFT": {
+            "strategy_sharpe": -0.061,
+            "random_p50_sharpe": 0.211,
+            "random_p75_sharpe": 0.419,
+            "random_p95_sharpe": 0.733,
+            "percentile_rank": 19.0
+          },
+          "AAPL": {
+            "strategy_sharpe": 0.541,
+            "random_p50_sharpe": 0.43,
+            "random_p75_sharpe": 0.676,
+            "random_p95_sharpe": 0.946,
+            "percentile_rank": 60.0
+          },
+          "NVDA": {
+            "strategy_sharpe": 0.716,
+            "random_p50_sharpe": 0.589,
+            "random_p75_sharpe": 0.746,
+            "random_p95_sharpe": 1.058,
+            "percentile_rank": 69.0
+          },
+          "^GSPC": {
+            "strategy_sharpe": 0.556,
+            "random_p50_sharpe": 0.383,
+            "random_p75_sharpe": 0.58,
+            "random_p95_sharpe": 0.888,
+            "percentile_rank": 71.0
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Beat only 54.8% of same-exposure random entries (need >=75%)"
+        ]
+      }
+    },
+    "per_market": {
+      "MSFT": {
+        "total_return_pct": -12.58,
+        "bh_return_pct": 34.34,
+        "excess_return_pct": -46.92,
+        "cagr_pct": -2.71,
+        "bh_cagr_pct": 6.21,
+        "sharpe": -0.061,
+        "bh_sharpe": 0.366,
+        "max_drawdown_pct": -37.64,
+        "bh_max_drawdown_pct": -34.91,
+        "trades": 49,
+        "exposure_pct": 45.0,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 36.7,
+        "profit_factor": 0.97,
+        "avg_hold_days": 11.3,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "AAPL": {
+        "total_return_pct": 46.67,
+        "bh_return_pct": 89.31,
+        "excess_return_pct": -42.63,
+        "cagr_pct": 8.14,
+        "bh_cagr_pct": 13.92,
+        "sharpe": 0.541,
+        "bh_sharpe": 0.617,
+        "max_drawdown_pct": -28.3,
+        "bh_max_drawdown_pct": -33.43,
+        "trades": 50,
+        "exposure_pct": 50.0,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 44.0,
+        "profit_factor": 1.59,
+        "avg_hold_days": 12.3,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "NVDA": {
+        "total_return_pct": 145.44,
+        "bh_return_pct": 358.28,
+        "excess_return_pct": -212.85,
+        "cagr_pct": 20.12,
+        "bh_cagr_pct": 36.46,
+        "sharpe": 0.716,
+        "bh_sharpe": 0.854,
+        "max_drawdown_pct": -49.79,
+        "bh_max_drawdown_pct": -61.67,
+        "trades": 48,
+        "exposure_pct": 48.0,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 39.6,
+        "profit_factor": 1.86,
+        "avg_hold_days": 12.3,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "^GSPC": {
+        "total_return_pct": 24.33,
+        "bh_return_pct": 51.82,
+        "excess_return_pct": -27.49,
+        "cagr_pct": 4.55,
+        "bh_cagr_pct": 8.9,
+        "sharpe": 0.556,
+        "bh_sharpe": 0.58,
+        "max_drawdown_pct": -9.28,
+        "bh_max_drawdown_pct": -25.38,
+        "trades": 51,
+        "exposure_pct": 50.6,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 41.2,
+        "profit_factor": 1.59,
+        "avg_hold_days": 12.2,
+        "start_idx": 20,
+        "end_idx": 1254
+      }
+    },
+    "run_id": "20261205-0806",
+    "evaluated_at_utc": "2026-12-05T07:06:28Z",
+    "evaluated_at_ljubljana": "2026-12-05 08:06 CET",
+    "data_last_date": "2026-12-04"
+  },
+  {
+    "id": "sma_cross_672977f6",
+    "name": "SMA Cross (fast=15, slow=120)",
+    "family": "sma_cross",
+    "params": {
+      "fast": 15,
+      "slow": 120
+    },
+    "origin": "randomized",
+    "verdict": "FAIL",
+    "death_reasons": [
+      "Too few trades (mean=7.2 < 10 or min_mkt=6 < 6)",
+      "At 2 bps, beat B&H on only 1/4 markets (need >=2)",
+      "Beat B&H on only 30.2% rolling starts (need >=50%)",
+      "Unseen OOS weak (return=1.6%, Sharpe=0.16 < 0.60)",
+      "OOS/IS Sharpe retention 0.17 < 0.50",
+      "Unseen beat B&H Sharpe on 0/4 markets (need >=2)",
+      "Beat only 40.9% of same-exposure random entries (need >=75%)",
+      "Beat random median on 1/4 markets (need >=3)"
+    ],
+    "tests_passed_count": 0,
+    "summary": {
+      "mean_return_pct": 168.02,
+      "mean_bh_return_pct": 236.8,
+      "mean_excess_return_pct": -68.78,
+      "mean_cagr_pct": 17.17,
+      "mean_sharpe": 0.619,
+      "mean_bh_sharpe": 0.824,
+      "mean_max_dd_pct": -24.8,
+      "mean_trades": 7.2,
+      "mean_exposure_pct": 69.6,
+      "mean_win_rate_pct": 52.8,
+      "beats_bh_markets": 0
+    },
+    "stress_tests": {
+      "precheck_passed": false,
+      "precheck_reasons": [
+        "Too few trades (mean=7.2 < 10 or min_mkt=6 < 6)"
+      ],
+      "fee_sweep": {
+        "passed": false,
+        "reasons": [
+          "At 2 bps, beat B&H on only 1/4 markets (need >=2)"
+        ],
+        "tiers": [
+          {
+            "fee_bps": 2.0,
+            "mean_return_pct": 168.02,
+            "mean_cagr_pct": 17.17,
+            "mean_sharpe": 0.619,
+            "beats_bh_count": 1
+          },
+          {
+            "fee_bps": 5.0,
+            "mean_return_pct": 166.88,
+            "mean_cagr_pct": 17.05,
+            "mean_sharpe": 0.614,
+            "beats_bh_count": 1
+          },
+          {
+            "fee_bps": 10.0,
+            "mean_return_pct": 164.99,
+            "mean_cagr_pct": 16.87,
+            "mean_sharpe": 0.606,
+            "beats_bh_count": 1
+          },
+          {
+            "fee_bps": 20.0,
+            "mean_return_pct": 161.26,
+            "mean_cagr_pct": 16.49,
+            "mean_sharpe": 0.588,
+            "beats_bh_count": 1
+          }
+        ],
+        "sharpe_retention_10bps": 0.979
+      },
+      "rolling_starts": {
+        "windows_tested": 172,
+        "pct_positive": 79.1,
+        "pct_beat_bh": 30.2,
+        "median_return_pct": 24.57,
+        "worst_return_pct": -29.57,
+        "best_return_pct": 689.67,
+        "passed": false,
+        "reasons": [
+          "Beat B&H on only 30.2% rolling starts (need >=50%)"
+        ]
+      },
+      "train_vs_unseen": {
+        "train_mean_return_pct": 162.36,
+        "train_mean_sharpe": 0.921,
+        "unseen_mean_return_pct": 1.61,
+        "unseen_mean_sharpe": 0.156,
+        "sharpe_retention": 0.169,
+        "unseen_beats_bh_count": 0,
+        "per_market": {
+          "MSFT": {
+            "train_return_pct": 19.79,
+            "train_sharpe": 0.499,
+            "unseen_return_pct": -15.92,
+            "unseen_bh_return_pct": 3.88,
+            "unseen_sharpe": -0.444,
+            "unseen_bh_sharpe": 0.194,
+            "split_date": "2024-12-04"
+          },
+          "AAPL": {
+            "train_return_pct": 19.98,
+            "train_sharpe": 0.501,
+            "unseen_return_pct": 13.42,
+            "unseen_bh_return_pct": 42.35,
+            "unseen_sharpe": 0.411,
+            "unseen_bh_sharpe": 0.756,
+            "split_date": "2024-12-04"
+          },
+          "NVDA": {
+            "train_return_pct": 586.49,
+            "train_sharpe": 1.9,
+            "unseen_return_pct": -1.91,
+            "unseen_bh_return_pct": -2.29,
+            "unseen_sharpe": 0.15,
+            "unseen_bh_sharpe": 0.206,
+            "split_date": "2024-12-04"
+          },
+          "^GSPC": {
+            "train_return_pct": 23.19,
+            "train_sharpe": 0.785,
+            "unseen_return_pct": 10.85,
+            "unseen_bh_return_pct": 20.18,
+            "unseen_sharpe": 0.506,
+            "unseen_bh_sharpe": 0.617,
+            "split_date": "2024-12-04"
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Unseen OOS weak (return=1.6%, Sharpe=0.16 < 0.60)",
+          "OOS/IS Sharpe retention 0.17 < 0.50",
+          "Unseen beat B&H Sharpe on 0/4 markets (need >=2)"
+        ]
+      },
+      "random_baseline": {
+        "trials_per_market": 200,
+        "mean_percentile_rank": 40.9,
+        "beats_median_count": 1,
+        "per_market": {
+          "MSFT": {
+            "strategy_sharpe": 0.095,
+            "random_p50_sharpe": 0.404,
+            "random_p75_sharpe": 0.575,
+            "random_p95_sharpe": 0.88,
+            "percentile_rank": 17.0
+          },
+          "AAPL": {
+            "strategy_sharpe": 0.463,
+            "random_p50_sharpe": 0.654,
+            "random_p75_sharpe": 0.786,
+            "random_p95_sharpe": 1.043,
+            "percentile_rank": 22.5
+          },
+          "NVDA": {
+            "strategy_sharpe": 1.245,
+            "random_p50_sharpe": 0.963,
+            "random_p75_sharpe": 1.1,
+            "random_p95_sharpe": 1.362,
+            "percentile_rank": 88.0
+          },
+          "^GSPC": {
+            "strategy_sharpe": 0.674,
+            "random_p50_sharpe": 0.751,
+            "random_p75_sharpe": 0.869,
+            "random_p95_sharpe": 1.062,
+            "percentile_rank": 36.0
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Beat only 40.9% of same-exposure random entries (need >=75%)",
+          "Beat random median on 1/4 markets (need >=3)"
+        ]
+      }
+    },
+    "per_market": {
+      "MSFT": {
+        "total_return_pct": 0.73,
+        "bh_return_pct": 67.54,
+        "excess_return_pct": -66.82,
+        "cagr_pct": 0.16,
+        "bh_cagr_pct": 12.15,
+        "sharpe": 0.095,
+        "bh_sharpe": 0.536,
+        "max_drawdown_pct": -30.96,
+        "bh_max_drawdown_pct": -34.91,
+        "trades": 8,
+        "exposure_pct": 58.1,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 37.5,
+        "profit_factor": 1.16,
+        "avg_hold_days": 82.2,
+        "start_idx": 120,
+        "end_idx": 1254
+      },
+      "AAPL": {
+        "total_return_pct": 36.89,
+        "bh_return_pct": 137.8,
+        "excess_return_pct": -100.91,
+        "cagr_pct": 7.23,
+        "bh_cagr_pct": 21.23,
+        "sharpe": 0.463,
+        "bh_sharpe": 0.819,
+        "max_drawdown_pct": -23.34,
+        "bh_max_drawdown_pct": -33.43,
+        "trades": 8,
+        "exposure_pct": 66.0,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 50.0,
+        "profit_factor": 2.08,
+        "avg_hold_days": 93.4,
+        "start_idx": 120,
+        "end_idx": 1254
+      },
+      "NVDA": {
+        "total_return_pct": 596.95,
+        "bh_return_pct": 662.97,
+        "excess_return_pct": -66.02,
+        "cagr_pct": 53.95,
+        "bh_cagr_pct": 57.08,
+        "sharpe": 1.245,
+        "bh_sharpe": 1.105,
+        "max_drawdown_pct": -28.81,
+        "bh_max_drawdown_pct": -47.53,
+        "trades": 7,
+        "exposure_pct": 77.0,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 57.1,
+        "profit_factor": 17.1,
+        "avg_hold_days": 124.7,
+        "start_idx": 120,
+        "end_idx": 1254
+      },
+      "^GSPC": {
+        "total_return_pct": 37.51,
+        "bh_return_pct": 78.89,
+        "excess_return_pct": -41.39,
+        "cagr_pct": 7.33,
+        "bh_cagr_pct": 13.8,
+        "sharpe": 0.674,
+        "bh_sharpe": 0.835,
+        "max_drawdown_pct": -16.07,
+        "bh_max_drawdown_pct": -18.9,
+        "trades": 6,
+        "exposure_pct": 77.3,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 66.7,
+        "profit_factor": 3.71,
+        "avg_hold_days": 146.2,
+        "start_idx": 120,
+        "end_idx": 1254
+      }
+    },
+    "run_id": "20261205-0806",
+    "evaluated_at_utc": "2026-12-05T07:06:28Z",
+    "evaluated_at_ljubljana": "2026-12-05 08:06 CET",
+    "data_last_date": "2026-12-04"
+  },
+  {
+    "id": "cci_ee860438",
+    "name": "CCI (period=10, entry_level=75, exit_level=50, mode=reversion)",
+    "family": "cci",
+    "params": {
+      "period": 10,
+      "entry_level": 75,
+      "exit_level": 50,
+      "mode": "reversion"
+    },
+    "origin": "randomized",
+    "verdict": "FAIL",
+    "death_reasons": [
+      "At 2 bps, beat B&H on only 1/4 markets (need >=2)",
+      "At 10 bps, CAGR=6.9%, Sharpe=0.38, retention=0.82",
+      "Beat B&H on only 30.3% rolling starts (need >=50%)",
+      "Beat only 62.5% of same-exposure random entries (need >=75%)"
+    ],
+    "tests_passed_count": 1,
+    "summary": {
+      "mean_return_pct": 53.25,
+      "mean_bh_return_pct": 133.44,
+      "mean_excess_return_pct": -80.18,
+      "mean_cagr_pct": 8.81,
+      "mean_sharpe": 0.47,
+      "mean_bh_sharpe": 0.604,
+      "mean_max_dd_pct": -29.88,
+      "mean_trades": 53.2,
+      "mean_exposure_pct": 41.2,
+      "mean_win_rate_pct": 68.7,
+      "beats_bh_markets": 1
+    },
+    "stress_tests": {
+      "precheck_passed": true,
+      "precheck_reasons": [],
+      "fee_sweep": {
+        "passed": false,
+        "reasons": [
+          "At 2 bps, beat B&H on only 1/4 markets (need >=2)",
+          "At 10 bps, CAGR=6.9%, Sharpe=0.38, retention=0.82"
+        ],
+        "tiers": [
+          {
+            "fee_bps": 2.0,
+            "mean_return_pct": 53.25,
+            "mean_cagr_pct": 8.81,
+            "mean_sharpe": 0.47,
+            "beats_bh_count": 1
+          },
+          {
+            "fee_bps": 5.0,
+            "mean_return_pct": 48.48,
+            "mean_cagr_pct": 8.1,
+            "mean_sharpe": 0.438,
+            "beats_bh_count": 1
+          },
+          {
+            "fee_bps": 10.0,
+            "mean_return_pct": 40.84,
+            "mean_cagr_pct": 6.93,
+            "mean_sharpe": 0.384,
+            "beats_bh_count": 0
+          },
+          {
+            "fee_bps": 20.0,
+            "mean_return_pct": 26.74,
+            "mean_cagr_pct": 4.64,
+            "mean_sharpe": 0.275,
+            "beats_bh_count": 0
+          }
+        ],
+        "sharpe_retention_10bps": 0.817
+      },
+      "rolling_starts": {
+        "windows_tested": 188,
+        "pct_positive": 93.1,
+        "pct_beat_bh": 30.3,
+        "median_return_pct": 40.44,
+        "worst_return_pct": -10.72,
+        "best_return_pct": 212.49,
+        "passed": false,
+        "reasons": [
+          "Beat B&H on only 30.3% rolling starts (need >=50%)"
+        ]
+      },
+      "train_vs_unseen": {
+        "train_mean_return_pct": 17.32,
+        "train_mean_sharpe": 0.353,
+        "unseen_mean_return_pct": 31.66,
+        "unseen_mean_sharpe": 0.63,
+        "sharpe_retention": 1.786,
+        "unseen_beats_bh_count": 2,
+        "per_market": {
+          "MSFT": {
+            "train_return_pct": 41.84,
+            "train_sharpe": 0.725,
+            "unseen_return_pct": -3.33,
+            "unseen_bh_return_pct": 3.88,
+            "unseen_sharpe": 0.029,
+            "unseen_bh_sharpe": 0.194,
+            "split_date": "2024-12-04"
+          },
+          "AAPL": {
+            "train_return_pct": -6.75,
+            "train_sharpe": -0.02,
+            "unseen_return_pct": 56.33,
+            "unseen_bh_return_pct": 42.35,
+            "unseen_sharpe": 1.167,
+            "unseen_bh_sharpe": 0.756,
+            "split_date": "2024-12-04"
+          },
+          "NVDA": {
+            "train_return_pct": 23.77,
+            "train_sharpe": 0.383,
+            "unseen_return_pct": 58.67,
+            "unseen_bh_return_pct": -2.29,
+            "unseen_sharpe": 0.759,
+            "unseen_bh_sharpe": 0.206,
+            "split_date": "2024-12-04"
+          },
+          "^GSPC": {
+            "train_return_pct": 10.4,
+            "train_sharpe": 0.323,
+            "unseen_return_pct": 14.99,
+            "unseen_bh_return_pct": 20.18,
+            "unseen_sharpe": 0.565,
+            "unseen_bh_sharpe": 0.617,
+            "split_date": "2024-12-04"
+          }
+        },
+        "passed": true,
+        "reasons": []
+      },
+      "random_baseline": {
+        "trials_per_market": 200,
+        "mean_percentile_rank": 62.5,
+        "beats_median_count": 4,
+        "per_market": {
+          "MSFT": {
+            "strategy_sharpe": 0.417,
+            "random_p50_sharpe": 0.19,
+            "random_p75_sharpe": 0.414,
+            "random_p95_sharpe": 0.751,
+            "percentile_rank": 75.0
+          },
+          "AAPL": {
+            "strategy_sharpe": 0.476,
+            "random_p50_sharpe": 0.373,
+            "random_p75_sharpe": 0.582,
+            "random_p95_sharpe": 0.879,
+            "percentile_rank": 64.0
+          },
+          "NVDA": {
+            "strategy_sharpe": 0.562,
+            "random_p50_sharpe": 0.538,
+            "random_p75_sharpe": 0.779,
+            "random_p95_sharpe": 1.067,
+            "percentile_rank": 52.0
+          },
+          "^GSPC": {
+            "strategy_sharpe": 0.425,
+            "random_p50_sharpe": 0.343,
+            "random_p75_sharpe": 0.57,
+            "random_p95_sharpe": 0.906,
+            "percentile_rank": 59.0
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Beat only 62.5% of same-exposure random entries (need >=75%)"
+        ]
+      }
+    },
+    "per_market": {
+      "MSFT": {
+        "total_return_pct": 37.12,
+        "bh_return_pct": 34.34,
+        "excess_return_pct": 2.78,
+        "cagr_pct": 6.66,
+        "bh_cagr_pct": 6.21,
+        "sharpe": 0.417,
+        "bh_sharpe": 0.366,
+        "max_drawdown_pct": -31.15,
+        "bh_max_drawdown_pct": -34.91,
+        "trades": 56,
+        "exposure_pct": 44.2,
+        "beats_bh_return": true,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 62.5,
+        "profit_factor": 1.43,
+        "avg_hold_days": 9.7,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "AAPL": {
+        "total_return_pct": 45.78,
+        "bh_return_pct": 89.31,
+        "excess_return_pct": -43.53,
+        "cagr_pct": 8.0,
+        "bh_cagr_pct": 13.92,
+        "sharpe": 0.476,
+        "bh_sharpe": 0.617,
+        "max_drawdown_pct": -25.8,
+        "bh_max_drawdown_pct": -33.43,
+        "trades": 50,
+        "exposure_pct": 42.1,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 66.0,
+        "profit_factor": 1.64,
+        "avg_hold_days": 10.4,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "NVDA": {
+        "total_return_pct": 103.17,
+        "bh_return_pct": 358.28,
+        "excess_return_pct": -255.11,
+        "cagr_pct": 15.58,
+        "bh_cagr_pct": 36.46,
+        "sharpe": 0.562,
+        "bh_sharpe": 0.854,
+        "max_drawdown_pct": -45.07,
+        "bh_max_drawdown_pct": -61.67,
+        "trades": 50,
+        "exposure_pct": 39.7,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 78.0,
+        "profit_factor": 1.84,
+        "avg_hold_days": 9.8,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "^GSPC": {
+        "total_return_pct": 26.95,
+        "bh_return_pct": 51.82,
+        "excess_return_pct": -24.86,
+        "cagr_pct": 4.99,
+        "bh_cagr_pct": 8.9,
+        "sharpe": 0.425,
+        "bh_sharpe": 0.58,
+        "max_drawdown_pct": -17.5,
+        "bh_max_drawdown_pct": -25.38,
+        "trades": 57,
+        "exposure_pct": 38.8,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 68.4,
+        "profit_factor": 1.55,
+        "avg_hold_days": 8.4,
+        "start_idx": 20,
+        "end_idx": 1254
+      }
+    },
+    "run_id": "20261205-0806",
+    "evaluated_at_utc": "2026-12-05T07:06:28Z",
+    "evaluated_at_ljubljana": "2026-12-05 08:06 CET",
+    "data_last_date": "2026-12-04"
+  },
+  {
+    "id": "rsi_reversion_ff729f17",
+    "name": "RSI Reversion (period=21, oversold=40, overbought=80)",
+    "family": "rsi_reversion",
+    "params": {
+      "period": 21,
+      "oversold": 40,
+      "overbought": 80
+    },
+    "origin": "randomized",
+    "verdict": "FAIL",
+    "death_reasons": [
+      "Too few trades (mean=1.5 < 10 or min_mkt=1 < 6)",
+      "Exposure out of bounds (94.5%, require 10%..92%)",
+      "Beat B&H on only 43.6% rolling starts (need >=50%)",
+      "Unseen OOS weak (return=15.0%, Sharpe=0.44 < 0.60)",
+      "Unseen beat B&H Sharpe on 1/4 markets (need >=2)"
+    ],
+    "tests_passed_count": 0,
+    "summary": {
+      "mean_return_pct": 117.66,
+      "mean_bh_return_pct": 150.31,
+      "mean_excess_return_pct": -32.65,
+      "mean_cagr_pct": 16.42,
+      "mean_sharpe": 0.657,
+      "mean_bh_sharpe": 0.631,
+      "mean_max_dd_pct": -37.98,
+      "mean_trades": 1.5,
+      "mean_exposure_pct": 94.5,
+      "mean_win_rate_pct": 100.0,
+      "beats_bh_markets": 3
+    },
+    "stress_tests": {
+      "precheck_passed": false,
+      "precheck_reasons": [
+        "Too few trades (mean=1.5 < 10 or min_mkt=1 < 6)",
+        "Exposure out of bounds (94.5%, require 10%..92%)"
+      ],
+      "fee_sweep": {
+        "passed": true,
+        "reasons": [],
+        "tiers": [
+          {
+            "fee_bps": 2.0,
+            "mean_return_pct": 117.66,
+            "mean_cagr_pct": 16.42,
+            "mean_sharpe": 0.657,
+            "beats_bh_count": 3
+          },
+          {
+            "fee_bps": 5.0,
+            "mean_return_pct": 117.43,
+            "mean_cagr_pct": 16.4,
+            "mean_sharpe": 0.656,
+            "beats_bh_count": 3
+          },
+          {
+            "fee_bps": 10.0,
+            "mean_return_pct": 117.06,
+            "mean_cagr_pct": 16.36,
+            "mean_sharpe": 0.655,
+            "beats_bh_count": 3
+          },
+          {
+            "fee_bps": 20.0,
+            "mean_return_pct": 116.31,
+            "mean_cagr_pct": 16.29,
+            "mean_sharpe": 0.654,
+            "beats_bh_count": 3
+          }
+        ],
+        "sharpe_retention_10bps": 0.997
+      },
+      "rolling_starts": {
+        "windows_tested": 188,
+        "pct_positive": 92.0,
+        "pct_beat_bh": 43.6,
+        "median_return_pct": 58.38,
+        "worst_return_pct": -27.37,
+        "best_return_pct": 574.76,
+        "passed": false,
+        "reasons": [
+          "Beat B&H on only 43.6% rolling starts (need >=50%)"
+        ]
+      },
+      "train_vs_unseen": {
+        "train_mean_return_pct": 92.7,
+        "train_mean_sharpe": 0.798,
+        "unseen_mean_return_pct": 14.96,
+        "unseen_mean_sharpe": 0.44,
+        "sharpe_retention": 0.552,
+        "unseen_beats_bh_count": 1,
+        "per_market": {
+          "MSFT": {
+            "train_return_pct": 47.51,
+            "train_sharpe": 0.625,
+            "unseen_return_pct": 2.72,
+            "unseen_bh_return_pct": 3.88,
+            "unseen_sharpe": 0.192,
+            "unseen_bh_sharpe": 0.194,
+            "split_date": "2024-12-04"
+          },
+          "AAPL": {
+            "train_return_pct": 60.15,
+            "train_sharpe": 0.751,
+            "unseen_return_pct": 41.7,
+            "unseen_bh_return_pct": 42.35,
+            "unseen_sharpe": 0.748,
+            "unseen_bh_sharpe": 0.756,
+            "split_date": "2024-12-04"
+          },
+          "NVDA": {
+            "train_return_pct": 224.33,
+            "train_sharpe": 1.08,
+            "unseen_return_pct": -4.38,
+            "unseen_bh_return_pct": -2.29,
+            "unseen_sharpe": 0.206,
+            "unseen_bh_sharpe": 0.206,
+            "split_date": "2024-12-04"
+          },
+          "^GSPC": {
+            "train_return_pct": 38.82,
+            "train_sharpe": 0.737,
+            "unseen_return_pct": 19.79,
+            "unseen_bh_return_pct": 20.18,
+            "unseen_sharpe": 0.615,
+            "unseen_bh_sharpe": 0.617,
+            "split_date": "2024-12-04"
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Unseen OOS weak (return=15.0%, Sharpe=0.44 < 0.60)",
+          "Unseen beat B&H Sharpe on 1/4 markets (need >=2)"
+        ]
+      },
+      "random_baseline": {
+        "trials_per_market": 200,
+        "mean_percentile_rank": 76.2,
+        "beats_median_count": 3,
+        "per_market": {
+          "MSFT": {
+            "strategy_sharpe": 0.452,
+            "random_p50_sharpe": 0.394,
+            "random_p75_sharpe": 0.431,
+            "random_p95_sharpe": 0.505,
+            "percentile_rank": 80.0
+          },
+          "AAPL": {
+            "strategy_sharpe": 0.753,
+            "random_p50_sharpe": 0.622,
+            "random_p75_sharpe": 0.677,
+            "random_p95_sharpe": 0.768,
+            "percentile_rank": 92.5
+          },
+          "NVDA": {
+            "strategy_sharpe": 0.725,
+            "random_p50_sharpe": 0.797,
+            "random_p75_sharpe": 0.901,
+            "random_p95_sharpe": 1.066,
+            "percentile_rank": 38.0
+          },
+          "^GSPC": {
+            "strategy_sharpe": 0.696,
+            "random_p50_sharpe": 0.589,
+            "random_p75_sharpe": 0.625,
+            "random_p95_sharpe": 0.696,
+            "percentile_rank": 94.5
+          }
+        },
+        "passed": true,
+        "reasons": []
+      }
+    },
+    "per_market": {
+      "MSFT": {
+        "total_return_pct": 53.94,
+        "bh_return_pct": 43.64,
+        "excess_return_pct": 10.3,
+        "cagr_pct": 9.23,
+        "bh_cagr_pct": 7.69,
+        "sharpe": 0.452,
+        "bh_sharpe": 0.4,
+        "max_drawdown_pct": -34.91,
+        "bh_max_drawdown_pct": -34.91,
+        "trades": 1,
+        "exposure_pct": 99.2,
+        "beats_bh_return": true,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 100.0,
+        "profit_factor": 99.0,
+        "avg_hold_days": 1221.0,
+        "start_idx": 22,
+        "end_idx": 1254
+      },
+      "AAPL": {
+        "total_return_pct": 128.28,
+        "bh_return_pct": 100.19,
+        "excess_return_pct": 28.09,
+        "cagr_pct": 18.39,
+        "bh_cagr_pct": 15.25,
+        "sharpe": 0.753,
+        "bh_sharpe": 0.65,
+        "max_drawdown_pct": -33.43,
+        "bh_max_drawdown_pct": -33.43,
+        "trades": 1,
+        "exposure_pct": 96.4,
+        "beats_bh_return": true,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 100.0,
+        "profit_factor": 99.0,
+        "avg_hold_days": 1187.0,
+        "start_idx": 22,
+        "end_idx": 1254
+      },
+      "NVDA": {
+        "total_return_pct": 220.98,
+        "bh_return_pct": 402.01,
+        "excess_return_pct": -181.03,
+        "cagr_pct": 26.94,
+        "bh_cagr_pct": 39.1,
+        "sharpe": 0.725,
+        "bh_sharpe": 0.869,
+        "max_drawdown_pct": -60.82,
+        "bh_max_drawdown_pct": -60.82,
+        "trades": 3,
+        "exposure_pct": 83.1,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 100.0,
+        "profit_factor": 99.0,
+        "avg_hold_days": 341.0,
+        "start_idx": 22,
+        "end_idx": 1254
+      },
+      "^GSPC": {
+        "total_return_pct": 67.44,
+        "bh_return_pct": 55.41,
+        "excess_return_pct": 12.03,
+        "cagr_pct": 11.12,
+        "bh_cagr_pct": 9.44,
+        "sharpe": 0.696,
+        "bh_sharpe": 0.605,
+        "max_drawdown_pct": -22.77,
+        "bh_max_drawdown_pct": -24.32,
+        "trades": 1,
+        "exposure_pct": 99.2,
+        "beats_bh_return": true,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 100.0,
+        "profit_factor": 99.0,
+        "avg_hold_days": 1221.0,
+        "start_idx": 22,
+        "end_idx": 1254
+      }
+    },
+    "run_id": "20261205-0806",
+    "evaluated_at_utc": "2026-12-05T07:06:28Z",
+    "evaluated_at_ljubljana": "2026-12-05 08:06 CET",
+    "data_last_date": "2026-12-04"
+  },
+  {
+    "id": "cci_5ba54855",
+    "name": "CCI (period=10, entry_level=150, exit_level=0, mode=reversion)",
+    "family": "cci",
+    "params": {
+      "period": 10,
+      "entry_level": 150,
+      "exit_level": 0,
+      "mode": "reversion"
+    },
+    "origin": "randomized",
+    "verdict": "FAIL",
+    "death_reasons": [
+      "At 2 bps, beat B&H on only 1/4 markets (need >=2)",
+      "At 10 bps, CAGR=2.8%, Sharpe=0.25, retention=0.76",
+      "Beat B&H on only 30.9% rolling starts (need >=50%)",
+      "Unseen OOS weak (return=14.0%, Sharpe=0.44 < 0.60)",
+      "Beat only 55.2% of same-exposure random entries (need >=75%)",
+      "Beat random median on 2/4 markets (need >=3)"
+    ],
+    "tests_passed_count": 0,
+    "summary": {
+      "mean_return_pct": 23.47,
+      "mean_bh_return_pct": 133.44,
+      "mean_excess_return_pct": -109.97,
+      "mean_cagr_pct": 4.08,
+      "mean_sharpe": 0.33,
+      "mean_bh_sharpe": 0.604,
+      "mean_max_dd_pct": -21.61,
+      "mean_trades": 37.0,
+      "mean_exposure_pct": 23.2,
+      "mean_win_rate_pct": 66.9,
+      "beats_bh_markets": 0
+    },
+    "stress_tests": {
+      "precheck_passed": true,
+      "precheck_reasons": [],
+      "fee_sweep": {
+        "passed": false,
+        "reasons": [
+          "At 2 bps, beat B&H on only 1/4 markets (need >=2)",
+          "At 10 bps, CAGR=2.8%, Sharpe=0.25, retention=0.76"
+        ],
+        "tiers": [
+          {
+            "fee_bps": 2.0,
+            "mean_return_pct": 23.47,
+            "mean_cagr_pct": 4.08,
+            "mean_sharpe": 0.33,
+            "beats_bh_count": 1
+          },
+          {
+            "fee_bps": 5.0,
+            "mean_return_pct": 20.73,
+            "mean_cagr_pct": 3.61,
+            "mean_sharpe": 0.3,
+            "beats_bh_count": 1
+          },
+          {
+            "fee_bps": 10.0,
+            "mean_return_pct": 16.3,
+            "mean_cagr_pct": 2.83,
+            "mean_sharpe": 0.251,
+            "beats_bh_count": 0
+          },
+          {
+            "fee_bps": 20.0,
+            "mean_return_pct": 7.94,
+            "mean_cagr_pct": 1.28,
+            "mean_sharpe": 0.152,
+            "beats_bh_count": 0
+          }
+        ],
+        "sharpe_retention_10bps": 0.761
+      },
+      "rolling_starts": {
+        "windows_tested": 188,
+        "pct_positive": 78.7,
+        "pct_beat_bh": 30.9,
+        "median_return_pct": 23.45,
+        "worst_return_pct": -8.35,
+        "best_return_pct": 64.46,
+        "passed": false,
+        "reasons": [
+          "Beat B&H on only 30.9% rolling starts (need >=50%)"
+        ]
+      },
+      "train_vs_unseen": {
+        "train_mean_return_pct": 6.54,
+        "train_mean_sharpe": 0.232,
+        "unseen_mean_return_pct": 14.0,
+        "unseen_mean_sharpe": 0.445,
+        "sharpe_retention": 1.92,
+        "unseen_beats_bh_count": 2,
+        "per_market": {
+          "MSFT": {
+            "train_return_pct": -0.61,
+            "train_sharpe": 0.05,
+            "unseen_return_pct": -5.26,
+            "unseen_bh_return_pct": 3.88,
+            "unseen_sharpe": -0.096,
+            "unseen_bh_sharpe": 0.194,
+            "split_date": "2024-12-04"
+          },
+          "AAPL": {
+            "train_return_pct": 21.61,
+            "train_sharpe": 0.486,
+            "unseen_return_pct": 32.93,
+            "unseen_bh_return_pct": 42.35,
+            "unseen_sharpe": 0.905,
+            "unseen_bh_sharpe": 0.756,
+            "split_date": "2024-12-04"
+          },
+          "NVDA": {
+            "train_return_pct": -1.61,
+            "train_sharpe": 0.113,
+            "unseen_return_pct": 15.52,
+            "unseen_bh_return_pct": -2.29,
+            "unseen_sharpe": 0.369,
+            "unseen_bh_sharpe": 0.206,
+            "split_date": "2024-12-04"
+          },
+          "^GSPC": {
+            "train_return_pct": 6.77,
+            "train_sharpe": 0.278,
+            "unseen_return_pct": 12.82,
+            "unseen_bh_return_pct": 20.18,
+            "unseen_sharpe": 0.602,
+            "unseen_bh_sharpe": 0.617,
+            "split_date": "2024-12-04"
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Unseen OOS weak (return=14.0%, Sharpe=0.44 < 0.60)"
+        ]
+      },
+      "random_baseline": {
+        "trials_per_market": 200,
+        "mean_percentile_rank": 55.2,
+        "beats_median_count": 2,
+        "per_market": {
+          "MSFT": {
+            "strategy_sharpe": -0.016,
+            "random_p50_sharpe": 0.144,
+            "random_p75_sharpe": 0.44,
+            "random_p95_sharpe": 0.803,
+            "percentile_rank": 34.5
+          },
+          "AAPL": {
+            "strategy_sharpe": 0.661,
+            "random_p50_sharpe": 0.295,
+            "random_p75_sharpe": 0.546,
+            "random_p95_sharpe": 0.915,
+            "percentile_rank": 84.0
+          },
+          "NVDA": {
+            "strategy_sharpe": 0.256,
+            "random_p50_sharpe": 0.393,
+            "random_p75_sharpe": 0.619,
+            "random_p95_sharpe": 0.964,
+            "percentile_rank": 35.5
+          },
+          "^GSPC": {
+            "strategy_sharpe": 0.418,
+            "random_p50_sharpe": 0.246,
+            "random_p75_sharpe": 0.517,
+            "random_p95_sharpe": 0.823,
+            "percentile_rank": 67.0
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Beat only 55.2% of same-exposure random entries (need >=75%)",
+          "Beat random median on 2/4 markets (need >=3)"
+        ]
+      }
+    },
+    "per_market": {
+      "MSFT": {
+        "total_return_pct": -5.83,
+        "bh_return_pct": 34.34,
+        "excess_return_pct": -40.18,
+        "cagr_pct": -1.22,
+        "bh_cagr_pct": 6.21,
+        "sharpe": -0.016,
+        "bh_sharpe": 0.366,
+        "max_drawdown_pct": -18.17,
+        "bh_max_drawdown_pct": -34.91,
+        "trades": 37,
+        "exposure_pct": 25.0,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 56.8,
+        "profit_factor": 0.95,
+        "avg_hold_days": 8.3,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "AAPL": {
+        "total_return_pct": 61.66,
+        "bh_return_pct": 89.31,
+        "excess_return_pct": -27.64,
+        "cagr_pct": 10.31,
+        "bh_cagr_pct": 13.92,
+        "sharpe": 0.661,
+        "bh_sharpe": 0.617,
+        "max_drawdown_pct": -16.63,
+        "bh_max_drawdown_pct": -33.43,
+        "trades": 41,
+        "exposure_pct": 25.2,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 68.3,
+        "profit_factor": 2.59,
+        "avg_hold_days": 7.6,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "NVDA": {
+        "total_return_pct": 17.59,
+        "bh_return_pct": 358.28,
+        "excess_return_pct": -340.69,
+        "cagr_pct": 3.36,
+        "bh_cagr_pct": 36.46,
+        "sharpe": 0.256,
+        "bh_sharpe": 0.854,
+        "max_drawdown_pct": -40.09,
+        "bh_max_drawdown_pct": -61.67,
+        "trades": 32,
+        "exposure_pct": 19.7,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 68.8,
+        "profit_factor": 1.31,
+        "avg_hold_days": 7.6,
+        "start_idx": 20,
+        "end_idx": 1254
+      },
+      "^GSPC": {
+        "total_return_pct": 20.45,
+        "bh_return_pct": 51.82,
+        "excess_return_pct": -31.37,
+        "cagr_pct": 3.87,
+        "bh_cagr_pct": 8.9,
+        "sharpe": 0.418,
+        "bh_sharpe": 0.58,
+        "max_drawdown_pct": -11.55,
+        "bh_max_drawdown_pct": -25.38,
+        "trades": 38,
+        "exposure_pct": 22.9,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 73.7,
+        "profit_factor": 1.82,
+        "avg_hold_days": 7.4,
+        "start_idx": 20,
+        "end_idx": 1254
+      }
+    },
+    "run_id": "20261205-0806",
+    "evaluated_at_utc": "2026-12-05T07:06:28Z",
+    "evaluated_at_ljubljana": "2026-12-05 08:06 CET",
+    "data_last_date": "2026-12-04"
+  },
+  {
+    "id": "ema_cross_ce86e386",
+    "name": "EMA Cross (fast=15, slow=75)",
+    "family": "ema_cross",
+    "params": {
+      "fast": 15,
+      "slow": 75
+    },
+    "origin": "randomized",
+    "verdict": "FAIL",
+    "death_reasons": [
+      "Beat B&H on only 23.9% rolling starts (need >=50%)",
+      "Unseen OOS weak (return=-0.0%, Sharpe=0.18 < 0.60)",
+      "OOS/IS Sharpe retention 0.23 < 0.50",
+      "Unseen beat B&H Sharpe on 1/4 markets (need >=2)",
+      "Beat only 54.2% of same-exposure random entries (need >=75%)",
+      "Beat random median on 2/4 markets (need >=3)"
+    ],
+    "tests_passed_count": 1,
+    "summary": {
+      "mean_return_pct": 115.11,
+      "mean_bh_return_pct": 161.49,
+      "mean_excess_return_pct": -46.38,
+      "mean_cagr_pct": 13.77,
+      "mean_sharpe": 0.589,
+      "mean_bh_sharpe": 0.671,
+      "mean_max_dd_pct": -26.32,
+      "mean_trades": 10.5,
+      "mean_exposure_pct": 67.5,
+      "mean_win_rate_pct": 40.0,
+      "beats_bh_markets": 0
+    },
+    "stress_tests": {
+      "precheck_passed": true,
+      "precheck_reasons": [],
+      "fee_sweep": {
+        "passed": true,
+        "reasons": [],
+        "tiers": [
+          {
+            "fee_bps": 2.0,
+            "mean_return_pct": 115.11,
+            "mean_cagr_pct": 13.77,
+            "mean_sharpe": 0.589,
+            "beats_bh_count": 2
+          },
+          {
+            "fee_bps": 5.0,
+            "mean_return_pct": 113.7,
+            "mean_cagr_pct": 13.62,
+            "mean_sharpe": 0.582,
+            "beats_bh_count": 2
+          },
+          {
+            "fee_bps": 10.0,
+            "mean_return_pct": 111.36,
+            "mean_cagr_pct": 13.36,
+            "mean_sharpe": 0.571,
+            "beats_bh_count": 2
+          },
+          {
+            "fee_bps": 20.0,
+            "mean_return_pct": 106.77,
+            "mean_cagr_pct": 12.84,
+            "mean_sharpe": 0.547,
+            "beats_bh_count": 2
+          }
+        ],
+        "sharpe_retention_10bps": 0.969
+      },
+      "rolling_starts": {
+        "windows_tested": 180,
+        "pct_positive": 76.7,
+        "pct_beat_bh": 23.9,
+        "median_return_pct": 20.98,
+        "worst_return_pct": -31.92,
+        "best_return_pct": 469.25,
+        "passed": false,
+        "reasons": [
+          "Beat B&H on only 23.9% rolling starts (need >=50%)"
+        ]
+      },
+      "train_vs_unseen": {
+        "train_mean_return_pct": 129.9,
+        "train_mean_sharpe": 0.816,
+        "unseen_mean_return_pct": -0.04,
+        "unseen_mean_sharpe": 0.184,
+        "sharpe_retention": 0.226,
+        "unseen_beats_bh_count": 1,
+        "per_market": {
+          "MSFT": {
+            "train_return_pct": 6.39,
+            "train_sharpe": 0.218,
+            "unseen_return_pct": -6.64,
+            "unseen_bh_return_pct": 3.88,
+            "unseen_sharpe": -0.118,
+            "unseen_bh_sharpe": 0.194,
+            "split_date": "2024-12-04"
+          },
+          "AAPL": {
+            "train_return_pct": 22.38,
+            "train_sharpe": 0.525,
+            "unseen_return_pct": 10.42,
+            "unseen_bh_return_pct": 42.35,
+            "unseen_sharpe": 0.346,
+            "unseen_bh_sharpe": 0.756,
+            "split_date": "2024-12-04"
+          },
+          "NVDA": {
+            "train_return_pct": 463.99,
+            "train_sharpe": 1.666,
+            "unseen_return_pct": -18.17,
+            "unseen_bh_return_pct": -2.29,
+            "unseen_sharpe": -0.138,
+            "unseen_bh_sharpe": 0.206,
+            "split_date": "2024-12-04"
+          },
+          "^GSPC": {
+            "train_return_pct": 26.85,
+            "train_sharpe": 0.854,
+            "unseen_return_pct": 14.25,
+            "unseen_bh_return_pct": 20.18,
+            "unseen_sharpe": 0.648,
+            "unseen_bh_sharpe": 0.617,
+            "split_date": "2024-12-04"
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Unseen OOS weak (return=-0.0%, Sharpe=0.18 < 0.60)",
+          "OOS/IS Sharpe retention 0.23 < 0.50",
+          "Unseen beat B&H Sharpe on 1/4 markets (need >=2)"
+        ]
+      },
+      "random_baseline": {
+        "trials_per_market": 200,
+        "mean_percentile_rank": 54.2,
+        "beats_median_count": 2,
+        "per_market": {
+          "MSFT": {
+            "strategy_sharpe": 0.099,
+            "random_p50_sharpe": 0.322,
+            "random_p75_sharpe": 0.509,
+            "random_p95_sharpe": 0.803,
+            "percentile_rank": 22.5
+          },
+          "AAPL": {
+            "strategy_sharpe": 0.446,
+            "random_p50_sharpe": 0.591,
+            "random_p75_sharpe": 0.73,
+            "random_p95_sharpe": 1.014,
+            "percentile_rank": 32.5
+          },
+          "NVDA": {
+            "strategy_sharpe": 1.032,
+            "random_p50_sharpe": 0.805,
+            "random_p75_sharpe": 0.952,
+            "random_p95_sharpe": 1.246,
+            "percentile_rank": 83.5
+          },
+          "^GSPC": {
+            "strategy_sharpe": 0.778,
+            "random_p50_sharpe": 0.564,
+            "random_p75_sharpe": 0.738,
+            "random_p95_sharpe": 0.975,
+            "percentile_rank": 78.5
+          }
+        },
+        "passed": false,
+        "reasons": [
+          "Beat only 54.2% of same-exposure random entries (need >=75%)",
+          "Beat random median on 2/4 markets (need >=3)"
+        ]
+      }
+    },
+    "per_market": {
+      "MSFT": {
+        "total_return_pct": 0.92,
+        "bh_return_pct": 50.37,
+        "excess_return_pct": -49.46,
+        "cagr_pct": 0.19,
+        "bh_cagr_pct": 9.11,
+        "sharpe": 0.099,
+        "bh_sharpe": 0.436,
+        "max_drawdown_pct": -32.56,
+        "bh_max_drawdown_pct": -34.91,
+        "trades": 12,
+        "exposure_pct": 57.5,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 25.0,
+        "profit_factor": 1.15,
+        "avg_hold_days": 56.5,
+        "start_idx": 75,
+        "end_idx": 1254
+      },
+      "AAPL": {
+        "total_return_pct": 35.93,
+        "bh_return_pct": 102.11,
+        "excess_return_pct": -66.18,
+        "cagr_pct": 6.78,
+        "bh_cagr_pct": 16.23,
+        "sharpe": 0.446,
+        "bh_sharpe": 0.665,
+        "max_drawdown_pct": -24.87,
+        "bh_max_drawdown_pct": -33.43,
+        "trades": 11,
+        "exposure_pct": 64.3,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": false,
+        "win_rate_pct": 36.4,
+        "profit_factor": 1.97,
+        "avg_hold_days": 68.8,
+        "start_idx": 75,
+        "end_idx": 1254
+      },
+      "NVDA": {
+        "total_return_pct": 377.67,
+        "bh_return_pct": 430.29,
+        "excess_return_pct": -52.62,
+        "cagr_pct": 39.69,
+        "bh_cagr_pct": 42.84,
+        "sharpe": 1.032,
+        "bh_sharpe": 0.902,
+        "max_drawdown_pct": -33.45,
+        "bh_max_drawdown_pct": -60.82,
+        "trades": 12,
+        "exposure_pct": 73.7,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 41.7,
+        "profit_factor": 6.38,
+        "avg_hold_days": 72.4,
+        "start_idx": 75,
+        "end_idx": 1254
+      },
+      "^GSPC": {
+        "total_return_pct": 45.93,
+        "bh_return_pct": 63.18,
+        "excess_return_pct": -17.25,
+        "cagr_pct": 8.41,
+        "bh_cagr_pct": 11.03,
+        "sharpe": 0.778,
+        "bh_sharpe": 0.683,
+        "max_drawdown_pct": -14.38,
+        "bh_max_drawdown_pct": -22.77,
+        "trades": 7,
+        "exposure_pct": 74.6,
+        "beats_bh_return": false,
+        "beats_bh_sharpe": true,
+        "win_rate_pct": 57.1,
+        "profit_factor": 4.94,
+        "avg_hold_days": 125.7,
+        "start_idx": 75,
+        "end_idx": 1254
+      }
+    },
+    "run_id": "20261205-0806",
+    "evaluated_at_utc": "2026-12-05T07:06:28Z",
+    "evaluated_at_ljubljana": "2026-12-05 08:06 CET",
+    "data_last_date": "2026-12-04"
   }
 ]

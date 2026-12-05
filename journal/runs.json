@@ -98,5 +98,15 @@
     "total_ideas": 116,
     "total_survivors": 1,
     "elapsed_seconds": 6.35
+  },
+  {
+    "run_id": "20261205-0806",
+    "run_at_utc": "2026-12-05T07:06:28Z",
+    "run_at_ljubljana": "2026-12-05 08:06 CET",
+    "new_ideas_tested": 10,
+    "new_survivors": 0,
+    "total_ideas": 126,
+    "total_survivors": 1,
+    "elapsed_seconds": 6.03
   }
 ]
