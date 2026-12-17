@@ -248,43 +248,43 @@
     "discovered_at": "2026-12-04 08:00 CET",
     "discovered_last_date": "2026-12-03",
     "forward": {
-      "updated_at": "2026-12-14",
-      "mean_forward_return_pct": -3.17,
-      "mean_forward_bh_return_pct": -7.07,
+      "updated_at": "2026-12-16",
+      "mean_forward_return_pct": -4.03,
+      "mean_forward_bh_return_pct": -7.92,
       "per_market": {
         "MSFT": {
-          "forward_bars": 7,
+          "forward_bars": 9,
           "forward_start_date": "2026-12-04",
-          "forward_end_date": "2026-12-14",
-          "forward_return_pct": -6.4,
-          "forward_bh_return_pct": -6.54,
+          "forward_end_date": "2026-12-16",
+          "forward_return_pct": -7.69,
+          "forward_bh_return_pct": -7.82,
           "trades": 1,
           "status": "Active paper tracking"
         },
         "AAPL": {
-          "forward_bars": 7,
+          "forward_bars": 9,
           "forward_start_date": "2026-12-04",
-          "forward_end_date": "2026-12-14",
-          "forward_return_pct": 0.0,
-          "forward_bh_return_pct": -4.92,
-          "trades": 0,
+          "forward_end_date": "2026-12-16",
+          "forward_return_pct": -1.74,
+          "forward_bh_return_pct": -6.67,
+          "trades": 1,
           "status": "Active paper tracking"
         },
         "NVDA": {
-          "forward_bars": 7,
+          "forward_bars": 9,
           "forward_start_date": "2026-12-04",
-          "forward_end_date": "2026-12-14",
-          "forward_return_pct": -5.51,
-          "forward_bh_return_pct": -11.77,
+          "forward_end_date": "2026-12-16",
+          "forward_return_pct": -5.77,
+          "forward_bh_return_pct": -12.01,
           "trades": 1,
           "status": "Active paper tracking"
         },
         "^GSPC": {
-          "forward_bars": 7,
+          "forward_bars": 9,
           "forward_start_date": "2026-12-04",
-          "forward_end_date": "2026-12-14",
-          "forward_return_pct": -0.77,
-          "forward_bh_return_pct": -5.03,
+          "forward_end_date": "2026-12-16",
+          "forward_return_pct": -0.92,
+          "forward_bh_return_pct": -5.17,
           "trades": 1,
           "status": "Active paper tracking"
         }
