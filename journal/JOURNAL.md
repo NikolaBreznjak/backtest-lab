@@ -1,9 +1,9 @@
 # Backtest Lab Journal & Graveyard
 
-- **Last Updated:** 2026-12-18 08:01 CET (`2026-12-18T07:01:07Z`)
-- **Total Ideas Evaluated:** 186
+- **Last Updated:** 2026-12-19 08:02 CET (`2026-12-19T07:02:06Z`)
+- **Total Ideas Evaluated:** 196
 - **Paper-Trading Survivors:** 1
-- **Graveyard (Rejected):** 185
+- **Graveyard (Rejected):** 195
 
 > Paper only · In-sample and walk-forward backtest results · Not financial advice.
 
@@ -11,12 +11,22 @@
 
 | Strategy | Discovered | Mean Ret | B&H Ret | Mean Sharpe | OOS Sharpe | Forward Ret |
 |---|---|---:|---:|---:|---:|---:|
-| Bollinger (period=10, num_std=2.0, mode=reversion) | 2026-12-04 08:00 CET | 56.87% | 145.12% | 0.655 | 0.873 | 0.62% |
+| Bollinger (period=10, num_std=2.0, mode=reversion) | 2026-12-04 08:00 CET | 56.87% | 145.12% | 0.655 | 0.873 | 2.00% |
 
 ## Evaluation Log (Newest First)
 
 | Run | Idea | Verdict | Mean Ret | Mean Sharpe | Beat B&H | Reason / Notes |
 |---|---|---|---:|---:|---:|---|
+| 20261219-0802 | Stochastic (k_period=10, d_period=3, oversold=15, overbought=80) | **FAIL** | 31.25% | 0.542 | 1/4 | At 10 bps, CAGR=4.2%, Sharpe=0.50, retention=0.92; Beat B&H on only 48.9% rolling starts (need >=50%); Unseen OOS weak (return=6.6%, Sharpe=0.49 < 0.60); Beat only 68.5% of same-exposure random entries (need >=75%) |
+| 20261219-0802 | Bollinger (period=15, num_std=2.25, mode=reversion) | **FAIL** | 65.31% | 0.707 | 0/4 | Beat B&H on only 47.3% rolling starts (need >=50%) |
+| 20261219-0802 | SMA Cross (fast=40, slow=50) | **FAIL** | 68.37% | 0.328 | 0/4 | At 2 bps, beat B&H on only 0/4 markets (need >=2); At 10 bps, CAGR=7.8%, Sharpe=0.30, retention=0.91; Beat B&H on only 19.6% rolling starts (need >=50%); Unseen OOS weak (return=8.8%, Sharpe=0.21 < 0.60); OOS/IS Sharpe retention 0.49 < 0.50; Unseen beat B&H Sharpe on 1/4 markets (need >=2); Beat only 24.5% of same-exposure random entries (need >=75%); Beat random median on 1/4 markets (need >=3) |
+| 20261219-0802 | Parabolic SAR (af_start=0.01, af_step=0.01, af_max=0.15) | **FAIL** | 44.16% | 0.474 | 0/4 | At 2 bps, beat B&H on only 1/4 markets (need >=2); At 10 bps, CAGR=6.3%, Sharpe=0.41, retention=0.85; Beat B&H on only 33.5% rolling starts (need >=50%); Unseen OOS weak (return=15.6%, Sharpe=0.54 < 0.60); Beat only 50.6% of same-exposure random entries (need >=75%); Beat random median on 2/4 markets (need >=3) |
+| 20261219-0802 | Stochastic (k_period=21, d_period=5, oversold=30, overbought=70) | **FAIL** | 32.58% | 0.337 | 0/4 | At 2 bps, beat B&H on only 0/4 markets (need >=2); At 10 bps, CAGR=5.0%, Sharpe=0.30, retention=0.90; Beat B&H on only 8.0% rolling starts (need >=50%); Unseen OOS weak (return=-2.8%, Sharpe=0.08 < 0.60); OOS/IS Sharpe retention 0.14 < 0.50; Unseen beat B&H Sharpe on 0/4 markets (need >=2); Beat only 46.6% of same-exposure random entries (need >=75%); Beat random median on 1/4 markets (need >=3) |
+| 20261219-0802 | Parabolic SAR (af_start=0.03, af_step=0.025, af_max=0.2) | **FAIL** | 15.59% | 0.229 | 0/4 | At 2 bps, beat B&H on only 0/4 markets (need >=2); At 10 bps, CAGR=0.7%, Sharpe=0.11, retention=0.48; At 20 bps, mean return -9.0% <= 0%; Beat B&H on only 19.7% rolling starts (need >=50%); Unseen OOS weak (return=-8.4%, Sharpe=-0.10 < 0.60); OOS/IS Sharpe retention -0.23 < 0.50; Unseen beat B&H Sharpe on 1/4 markets (need >=2); Beat only 24.4% of same-exposure random entries (need >=75%); Beat random median on 0/4 markets (need >=3) |
+| 20261219-0802 | Donchian Breakout (entry_len=40, exit_len=20) | **FAIL** | 78.53% | 0.476 | 0/4 | At 10 bps, CAGR=9.8%, Sharpe=0.45, retention=0.94; Beat B&H on only 23.9% rolling starts (need >=50%); Unseen OOS weak (return=7.6%, Sharpe=0.27 < 0.60); OOS/IS Sharpe retention 0.41 < 0.50; Unseen beat B&H Sharpe on 1/4 markets (need >=2); Beat only 51.4% of same-exposure random entries (need >=75%); Beat random median on 2/4 markets (need >=3) |
+| 20261219-0802 | Supertrend (atr_period=20, multiplier=2.5) | **FAIL** | 47.75% | 0.518 | 1/4 | At 2 bps, beat B&H on only 1/4 markets (need >=2); At 10 bps, CAGR=7.2%, Sharpe=0.47, retention=0.91; Beat B&H on only 38.3% rolling starts (need >=50%); Unseen OOS weak (return=10.2%, Sharpe=0.37 < 0.60); Beat only 50.1% of same-exposure random entries (need >=75%); Beat random median on 2/4 markets (need >=3) |
+| 20261219-0802 | Bollinger (period=30, num_std=2.0, mode=reversion) | **FAIL** | 44.96% | 0.572 | 1/4 | Beat B&H on only 11.7% rolling starts (need >=50%); Unseen OOS weak (return=2.9%, Sharpe=0.14 < 0.60); OOS/IS Sharpe retention 0.14 < 0.50; Unseen beat B&H Sharpe on 0/4 markets (need >=2) |
+| 20261219-0802 | Aroon (period=20, threshold=60) | **FAIL** | 85.76% | 0.634 | 0/4 | Beat B&H on only 39.4% rolling starts (need >=50%); Unseen OOS weak (return=10.5%, Sharpe=0.48 < 0.60); Beat only 70.8% of same-exposure random entries (need >=75%) |
 | 20261218-0801 | CCI (period=20, entry_level=125, exit_level=0, mode=trend) | **FAIL** | 54.40% | 0.623 | 0/4 | Beat B&H on only 14.4% rolling starts (need >=50%); Unseen OOS weak (return=-3.3%, Sharpe=0.08 < 0.60); OOS/IS Sharpe retention 0.08 < 0.50; Unseen beat B&H Sharpe on 0/4 markets (need >=2); Beat only 71.2% of same-exposure random entries (need >=75%) |
 | 20261218-0801 | EMA Cross (fast=30, slow=60) | **FAIL** | 199.16% | 0.657 | 1/4 | Too few trades (mean=8.2 < 10 or min_mkt=6 < 6); At 2 bps, beat B&H on only 1/4 markets (need >=2); Beat B&H on only 39.4% rolling starts (need >=50%); Unseen OOS weak (return=4.5%, Sharpe=0.23 < 0.60); OOS/IS Sharpe retention 0.24 < 0.50; Unseen beat B&H Sharpe on 1/4 markets (need >=2); Beat only 59.9% of same-exposure random entries (need >=75%); Beat random median on 2/4 markets (need >=3) |
 | 20261218-0801 | Aroon (period=10, threshold=80) | **FAIL** | 62.89% | 0.600 | 0/4 | At 2 bps, beat B&H on only 1/4 markets (need >=2); At 10 bps, CAGR=7.1%, Sharpe=0.43, retention=0.72; Beat B&H on only 22.9% rolling starts (need >=50%); Unseen OOS weak (return=-1.8%, Sharpe=0.03 < 0.60); OOS/IS Sharpe retention 0.04 < 0.50; Unseen beat B&H Sharpe on 1/4 markets (need >=2); Beat only 73.8% of same-exposure random entries (need >=75%) |

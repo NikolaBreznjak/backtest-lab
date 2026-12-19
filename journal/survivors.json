@@ -248,43 +248,43 @@
     "discovered_at": "2026-12-04 08:00 CET",
     "discovered_last_date": "2026-12-03",
     "forward": {
-      "updated_at": "2026-12-17",
-      "mean_forward_return_pct": 0.62,
-      "mean_forward_bh_return_pct": -3.5,
+      "updated_at": "2026-12-18",
+      "mean_forward_return_pct": 2.0,
+      "mean_forward_bh_return_pct": -1.18,
       "per_market": {
         "MSFT": {
-          "forward_bars": 10,
+          "forward_bars": 11,
           "forward_start_date": "2026-12-04",
-          "forward_end_date": "2026-12-17",
-          "forward_return_pct": -4.0,
-          "forward_bh_return_pct": -4.13,
+          "forward_end_date": "2026-12-18",
+          "forward_return_pct": -1.17,
+          "forward_bh_return_pct": -1.31,
           "trades": 1,
           "status": "Active paper tracking"
         },
         "AAPL": {
-          "forward_bars": 10,
+          "forward_bars": 11,
           "forward_start_date": "2026-12-04",
-          "forward_end_date": "2026-12-17",
-          "forward_return_pct": -1.09,
-          "forward_bh_return_pct": -6.05,
+          "forward_end_date": "2026-12-18",
+          "forward_return_pct": 1.63,
+          "forward_bh_return_pct": -3.47,
           "trades": 1,
           "status": "Active paper tracking"
         },
         "NVDA": {
-          "forward_bars": 10,
+          "forward_bars": 11,
           "forward_start_date": "2026-12-04",
-          "forward_end_date": "2026-12-17",
-          "forward_return_pct": 5.31,
-          "forward_bh_return_pct": -1.67,
+          "forward_end_date": "2026-12-18",
+          "forward_return_pct": 5.25,
+          "forward_bh_return_pct": 0.8,
           "trades": 1,
           "status": "Active paper tracking"
         },
         "^GSPC": {
-          "forward_bars": 10,
+          "forward_bars": 11,
           "forward_start_date": "2026-12-04",
-          "forward_end_date": "2026-12-17",
-          "forward_return_pct": 2.25,
-          "forward_bh_return_pct": -2.15,
+          "forward_end_date": "2026-12-18",
+          "forward_return_pct": 2.28,
+          "forward_bh_return_pct": -0.72,
           "trades": 1,
           "status": "Active paper tracking"
         }
