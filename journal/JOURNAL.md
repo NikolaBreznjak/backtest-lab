@@ -1,9 +1,9 @@
 # Backtest Lab Journal & Graveyard
 
-- **Last Updated:** 2026-12-23 08:03 CET (`2026-12-23T07:03:49Z`)
-- **Total Ideas Evaluated:** 216
-- **Paper-Trading Survivors:** 1
-- **Graveyard (Rejected):** 215
+- **Last Updated:** 2026-12-24 07:59 CET (`2026-12-24T06:59:01Z`)
+- **Total Ideas Evaluated:** 226
+- **Paper-Trading Survivors:** 2
+- **Graveyard (Rejected):** 224
 
 > Paper only · In-sample and walk-forward backtest results · Not financial advice.
 
@@ -11,12 +11,23 @@
 
 | Strategy | Discovered | Mean Ret | B&H Ret | Mean Sharpe | OOS Sharpe | Forward Ret |
 |---|---|---:|---:|---:|---:|---:|
-| Bollinger (period=10, num_std=2.0, mode=reversion) | 2026-12-04 08:00 CET | 56.87% | 145.12% | 0.655 | 0.873 | 2.78% |
+| Bollinger (period=10, num_std=2.0, mode=reversion) | 2026-12-04 08:00 CET | 56.87% | 145.12% | 0.655 | 0.873 | 3.00% |
+| Z-Score Reversion (period=10, entry_z=2.0, exit_z=0.0) | 2026-12-24 07:59 CET | 75.86% | 191.58% | 0.764 | 0.891 | 0.00% |
 
 ## Evaluation Log (Newest First)
 
 | Run | Idea | Verdict | Mean Ret | Mean Sharpe | Beat B&H | Reason / Notes |
 |---|---|---|---:|---:|---:|---|
+| 20261224-0759 | RSI Reversion (period=10, oversold=25, overbought=65) | **FAIL** | 36.69% | 0.477 | 0/4 | Too few trades (mean=6.8 < 10 or min_mkt=5 < 6); At 2 bps, beat B&H on only 1/4 markets (need >=2); At 10 bps, CAGR=6.3%, Sharpe=0.46, retention=0.97; Beat B&H on only 25.0% rolling starts (need >=50%); Unseen OOS weak (return=10.8%, Sharpe=0.36 < 0.60); Unseen beat B&H Sharpe on 1/4 markets (need >=2); Beat only 68.5% of same-exposure random entries (need >=75%) |
+| 20261224-0759 | SMA Cross (fast=40, slow=75) | **FAIL** | 106.88% | 0.569 | 0/4 | Too few trades (mean=7.5 < 10 or min_mkt=6 < 6); At 2 bps, beat B&H on only 1/4 markets (need >=2); Beat B&H on only 18.3% rolling starts (need >=50%); Unseen OOS weak (return=1.9%, Sharpe=0.14 < 0.60); OOS/IS Sharpe retention 0.17 < 0.50; Unseen beat B&H Sharpe on 1/4 markets (need >=2); Beat only 50.0% of same-exposure random entries (need >=75%); Beat random median on 2/4 markets (need >=3) |
+| 20261224-0759 | Donchian Breakout (entry_len=40, exit_len=25) | **FAIL** | 48.56% | 0.351 | 0/4 | At 2 bps, beat B&H on only 0/4 markets (need >=2); At 10 bps, CAGR=6.7%, Sharpe=0.33, retention=0.93; Beat B&H on only 8.7% rolling starts (need >=50%); Unseen OOS weak (return=5.2%, Sharpe=0.24 < 0.60); Unseen beat B&H Sharpe on 1/4 markets (need >=2); Beat only 29.1% of same-exposure random entries (need >=75%); Beat random median on 2/4 markets (need >=3) |
+| 20261224-0759 | Z-Score Reversion (period=10, entry_z=2.0, exit_z=0.0) | **PASS** | 75.86% | 0.764 | 0/4 | Passed all 4 stress tests |
+| 20261224-0759 | Z-Score Reversion (period=10, entry_z=1.75, exit_z=1.0) | **FAIL** | 52.16% | 0.433 | 0/4 | At 2 bps, beat B&H on only 0/4 markets (need >=2); At 10 bps, CAGR=7.0%, Sharpe=0.37, retention=0.85; Beat B&H on only 21.8% rolling starts (need >=50%); Unseen OOS weak (return=11.7%, Sharpe=0.36 < 0.60); Beat only 57.0% of same-exposure random entries (need >=75%); Beat random median on 2/4 markets (need >=3) |
+| 20261224-0759 | EMA Cross (fast=12, slow=100) | **FAIL** | 166.35% | 0.650 | 0/4 | Too few trades (mean=8.8 < 10 or min_mkt=6 < 6); At 2 bps, beat B&H on only 1/4 markets (need >=2); Beat B&H on only 32.0% rolling starts (need >=50%); Unseen OOS weak (return=-3.5%, Sharpe=0.06 < 0.60); OOS/IS Sharpe retention 0.06 < 0.50; Unseen beat B&H Sharpe on 1/4 markets (need >=2); Beat only 39.9% of same-exposure random entries (need >=75%); Beat random median on 1/4 markets (need >=3) |
+| 20261224-0759 | CCI (period=10, entry_level=150, exit_level=-50, mode=trend) | **FAIL** | 52.26% | 0.310 | 0/4 | At 2 bps, beat B&H on only 0/4 markets (need >=2); At 10 bps, CAGR=5.3%, Sharpe=0.23, retention=0.73; Only 53.7% rolling starts positive (need >=65%); Beat B&H on only 4.8% rolling starts (need >=50%); Unseen OOS weak (return=-8.8%, Sharpe=-0.23 < 0.60); OOS/IS Sharpe retention -0.37 < 0.50; Unseen beat B&H Sharpe on 0/4 markets (need >=2); Beat only 42.9% of same-exposure random entries (need >=75%); Beat random median on 2/4 markets (need >=3) |
+| 20261224-0759 | Parabolic SAR (af_start=0.01, af_step=0.03, af_max=0.2) | **FAIL** | 36.45% | 0.358 | 0/4 | At 2 bps, beat B&H on only 0/4 markets (need >=2); At 10 bps, CAGR=4.2%, Sharpe=0.25, retention=0.70; Beat B&H on only 19.7% rolling starts (need >=50%); Unseen OOS weak (return=-3.1%, Sharpe=0.04 < 0.60); OOS/IS Sharpe retention 0.06 < 0.50; Unseen beat B&H Sharpe on 1/4 markets (need >=2); Beat only 35.8% of same-exposure random entries (need >=75%); Beat random median on 1/4 markets (need >=3) |
+| 20261224-0759 | Z-Score Reversion (period=20, entry_z=2.0, exit_z=0.5) | **FAIL** | 67.45% | 0.599 | 1/4 | At 2 bps, beat B&H on only 1/4 markets (need >=2); Beat B&H on only 32.4% rolling starts (need >=50%); Unseen OOS weak (return=17.3%, Sharpe=0.42 < 0.60) |
+| 20261224-0759 | Stochastic (k_period=7, d_period=5, oversold=20, overbought=75) | **FAIL** | 16.67% | 0.449 | 0/4 | Exposure out of bounds (8.1%, require 10%..92%); At 2 bps, beat B&H on only 1/4 markets (need >=2); At 10 bps, CAGR=2.7%, Sharpe=0.40, retention=0.89; Beat B&H on only 20.7% rolling starts (need >=50%); Unseen OOS weak (return=4.9%, Sharpe=0.50 < 0.60); Beat only 70.1% of same-exposure random entries (need >=75%) |
 | 20261223-0803 | RSI Reversion (period=5, oversold=40, overbought=60) | **FAIL** | 64.66% | 0.517 | 1/4 | At 2 bps, beat B&H on only 1/4 markets (need >=2); At 10 bps, CAGR=8.2%, Sharpe=0.43, retention=0.83; Beat B&H on only 21.3% rolling starts (need >=50%); Unseen OOS weak (return=20.8%, Sharpe=0.52 < 0.60); Beat only 56.8% of same-exposure random entries (need >=75%); Beat random median on 2/4 markets (need >=3) |
 | 20261223-0803 | Supertrend (atr_period=14, multiplier=3.0) | **FAIL** | 90.04% | 0.683 | 0/4 | Unseen OOS weak (return=18.3%, Sharpe=0.58 < 0.60); Beat only 71.4% of same-exposure random entries (need >=75%) |
 | 20261223-0803 | Stochastic (k_period=21, d_period=5, oversold=35, overbought=65) | **FAIL** | 10.62% | 0.218 | 0/4 | At 2 bps, beat B&H on only 0/4 markets (need >=2); At 10 bps, CAGR=1.4%, Sharpe=0.18, retention=0.84; Beat B&H on only 10.6% rolling starts (need >=50%); Unseen OOS weak (return=-2.0%, Sharpe=0.11 < 0.60); OOS/IS Sharpe retention 0.36 < 0.50; Unseen beat B&H Sharpe on 1/4 markets (need >=2); Beat only 39.6% of same-exposure random entries (need >=75%); Beat random median on 2/4 markets (need >=3) |
